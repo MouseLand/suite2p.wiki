@@ -9,7 +9,7 @@ There are multiple ways to run the pipeline. In each case, if you have data with
 
 channels are ones-based (channel 1 and 2 NOT 0 and 1).
 
-### From the GUI
+## From the GUI
 
 You can run suite2p from the GUI. To open the GUI, run
 ~~~
@@ -27,13 +27,13 @@ Each of the run options has a tooltip: if you hold your mouse over the word, you
 
 ## Without the GUI
 
-# Jupyter notebook
+### Jupyter notebook
 
 We have written a jupyter notebook from which you can run suite2p, it's located in the github [here](https://github.com/MouseLand/suite2p/blob/master/jupyter/run_pipeline_batch.ipynb).
 
 It shows you how to create ops and db, which are python dict's.
 
-# Command line
+### Command line
 
 Instead of running through the GUI, you can save your options and db files as *.npy files and pass them to the pipeline as
 ~~~
