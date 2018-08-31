@@ -1,0 +1,42 @@
+There are multiple ways to run the pipeline. In each case, if you have data with multiple planes and/or multiple channels, suite2p expects the frames to be interleaved, e.g.
+- frame0 = time0_plane0_channel1
+- frame1 = time0_plane0_channel2
+- frame2 = time0_plane1_channel1
+- frame3 = time0_plane1_channel2
+- frame4 = time1_plane0_channel1
+- frame5 = time1_plane0_channel2
+- ...
+
+channels are ones-based (channel 1 and 2 NOT 0 and 1).
+
+### From the GUI
+
+You can run suite2p from the GUI. To open the GUI, run
+~~~
+python -m suite2p
+~~~
+
+then in the File window, click run, and a window with options will pop up. 
+![run_in_gui](https://github.com/MouseLand/suite2p/blob/master/gui_images/run_in_GUI.PNG)
+
+You can choose folders with tiffs (*Add directory to data_path* button, choose them one at a time). If the option `'look_one_level_down' = 1`, then the tiffs will be taken from the specified folders' subfolders. 
+
+OR you can choose an h5 file with a key that contains the data using the *OR add h5 file path* button. The string for the data key will be asked for when you choose an h5 file. The h5 file format is expected to be time x pixels x pixels.
+
+Each of the run options has a tooltip: if you hold your mouse over the word, you'll get information about the option.
+
+## Without the GUI
+
+# Jupyter notebook
+
+We have written a jupyter notebook from which you can run suite2p, it's located in the github [here](https://github.com/MouseLand/suite2p/blob/master/jupyter/run_pipeline_batch.ipynb).
+
+It shows you how to create ops and db, which are python dict's.
+
+# Command line
+
+Instead of running through the GUI, you can save your options and db files as *.npy files and pass them to the pipeline as
+~~~
+python -m suite2p --ops ops.npy --db db.npy
+~~~
+
