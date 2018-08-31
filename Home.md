@@ -9,10 +9,9 @@ suite2p is an imaging processing pipeline written in Python 3 which includes the
 - Spike detection 
 - Visualization GUI
 
-This code was written by Carsen Stringer and Marius Pachitariu.  
-For support, please open an [issue](https://github.com/MouseLand/suite2p/issues).
-The reference paper is [here](https://www.biorxiv.org/content/early/2017/07/20/061507).  
-The deconvolution algorithm is based on [this paper](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005423), with settings based on [this paper](http://www.jneurosci.org/content/early/2018/08/06/JNEUROSCI.3339-17.2018).
+This code was written by Carsen Stringer and Marius Pachitariu. For support, please open an [issue](https://github.com/MouseLand/suite2p/issues).
+
+The reference paper is [here](https://www.biorxiv.org/content/early/2017/07/20/061507). The deconvolution algorithm is based on [this paper](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005423), with settings based on [this paper](http://www.jneurosci.org/content/early/2018/08/06/JNEUROSCI.3339-17.2018).
 
 We make pip installable releases of suite2p, here is the [pypi](https://pypi.org/project/suite2p/). You can install it as
 `
