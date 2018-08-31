@@ -11,7 +11,7 @@ channels are ones-based (channel 1 and 2 NOT 0 and 1).
 
 ## From the GUI
 
-You can run suite2p from the GUI. To open the GUI, run
+You can run suite2p from the GUI. To open the GUI, run from an Anaconda prompt or the command line (depending on your install/operating system)
 ~~~
 python -m suite2p
 ~~~
@@ -35,7 +35,14 @@ It shows you how to create ops and db, which are python dict's.
 
 ### Command line
 
-Instead of running through the GUI, you can save your options and db files as *.npy files and pass them to the pipeline as
+Instead of running through the GUI, you can save your options and db files as *.npy files 
+~~~python
+import numpy as np
+np.save('ops.npy',ops)
+np.save('db.npy',db)
+~~~
+
+and then pass them to the pipeline from the command line (NOT from python) as
 ~~~
 python -m suite2p --ops ops.npy --db db.npy
 ~~~
