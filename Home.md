@@ -1,4 +1,4 @@
-<img src="https://github.com/MouseLand/suite2p/blob/master/suite2p/logo/logo_unshaded.png" width="250" title="sweet two pea" alt="sweet two pea" align="right" vspace = "50">
+<img src="https://github.com/MouseLand/suite2p/blob/master/suite2p/logo/logo_unshaded.png" width="150" title="sweet two pea" alt="sweet two pea" align="right" vspace = "50">
 
 Welcome to the suite2p wiki!
 
