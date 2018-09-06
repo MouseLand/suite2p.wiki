@@ -9,6 +9,7 @@ To turn off ROIs in views 2-4, uncheck *ROIs on*
 2. *mean img*: mean image is shown in background
 3. *mean img (enhanced)*: mean image filtered with a min-max filter shown in background
 4. *correlation map*: map of correlated pixels shown in background
+5. *mean img (non-functional)*: the non-functional mean image shown in background (if nchannels=2)
 
 ## Colors
 
@@ -55,8 +56,18 @@ The *draw selection* button activates a box that you can drag and resize to sele
 
 # Classifying cells
 
-## Using the built in classifier
+suite2p comes with a *built-in* classifier (based on our own manual curation of GCaMP6s imaging of cells in cortex). The *default* classifier is initialized as the *built-in* classifier, but can be modified by the user.
+
+After running suite2p, the cells are automatically classified by the default classifier (at the time of running the pipeline), and these cell probabilities are shown as the colors in the *classifier* view. You can then further manually curate this data (flipping cells left and right depending on your criteria). 
+
+## Adding data to a classifier
+
+You can add this manually curated data to an already built classifier:
+1. Load a classifier by going to the "Classifier" menu and clicking "Load". Choose the *default* classifier, or load another classifier that you've built and saved with the *from file* option.
+2. Click the *add current data to classifier* button. This will either overwrite the classifier file that is loaded, or you can specify a file location for the classifier with this newly added data.
 
 ## Building your own classifier
+
+Go to the "Classifier" menu and click "Build". A window will pop up and in the window you can add datasets as training samples for the classifier. Click the *Load iscell.npy* button and add an `iscell.npy` file. You can add as many as you like, then click *build classifier*, and it will ask you to specify a file location for the new classifier. Then you can load the classifier that you built into the GUI, or you can save it as your default classifier.
 
 # Visualizing activity
