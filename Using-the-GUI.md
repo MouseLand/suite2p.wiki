@@ -14,6 +14,7 @@ To turn off ROIs in views 2-4, uncheck *ROIs on*
 ## Colors
 
 Randomly colored ROI view is the default view. The other color views color the cells based on their statistics. The values of those statistics are shown in the colorbar below the buttons:
+
 ![colorbar](https://github.com/MouseLand/suite2p/blob/master/gui_images/colorbar.PNG)
 
 ### Correlations
@@ -32,7 +33,7 @@ If a 1D external variable is loaded, then the *corr with 1D var* button is activ
 - double left click = returns to full view
 - right click = flip selected cell(s) from left<->right,
     -- or if clicked in fluorescence trace view, will open up "export" option
-- scroll wheel = zoom in
+- scroll wheel = zoom in and out
 
 ## Keyboard shortcuts
 
@@ -54,6 +55,17 @@ You can select multiple cells by holding down CTRL while left-clicking on cells.
 
 The *draw selection* button activates a box that you can drag and resize to select multiple cells. To delete the box, click the Delete key. *select top n* selects n=X top neurons from the current colormap. For instance, in 'skew' view, *select top n* will select the most skewed neurons. In 'correlation' view, it will choose the most correlated neurons with the currently selected neuron.
 
+
+## Trace view
+
+When one cell is selected, the fluorescence, neuropil and deconvolved signal are shown for the chosen cell in the bottom row of the GUI. When multiple cells are selected, you can choose what type of signal to view with the drop-down menu in the lower left:
+- F: fluorescence
+- Fneu: neuropil fluorescence
+- F - 0.7*Fneu: corrected fluorescence
+- deconvolved: deconvolution of corrected fluorescence
+
+You can resize the trace view with the triangle buttons (bigger = &#9650;, smaller = &#9660;). If multiple cells are selected, you can vary how much the traces overlap with the +/- buttons.
+
 # Classifying cells
 
 suite2p comes with a *built-in* classifier (based on our own manual curation of GCaMP6s imaging of cells in cortex). The *default* classifier is initialized as the *built-in* classifier, but can be modified by the user.
@@ -71,3 +83,6 @@ You can add this manually curated data to an already built classifier:
 Go to the "Classifier" menu and click "Build". A window will pop up and in the window you can add datasets as training samples for the classifier. Click the *Load iscell.npy* button and add an `iscell.npy` file. You can add as many as you like, then click *build classifier*, and it will ask you to specify a file location for the new classifier. Then you can load the classifier that you built into the GUI, or you can save it as your default classifier.
 
 # Visualizing activity
+
+
+![neural_activity](https://github.com/MouseLand/suite2p/blob/master/gui_images/visualize.PNG)
