@@ -86,5 +86,10 @@ Go to the "Classifier" menu and click "Build". A window will pop up and in the w
 
 # Visualizing activity
 
+Go to the "Visualizations" menu and click "Visualize selected cells". If only one ROI is selected, then all ROIs in that view (cell or not cell) will be plotted. Otherwise the selected cells are plotted. You can sort the neurons by their principal component weights, or by our algorithm [rastermap](https://github.com/MouseLand/rastermap). The plot below shows a mesoscope recording sorted by rastermap.
 
 ![neural_activity](https://github.com/MouseLand/suite2p/blob/master/gui_images/visualize.PNG)
+
+The red box allows you to zoom in on specific segments of the recording. You can move it by dragging the mouse when in the box, or with the arrow keys. You can resize it by using the diamond handles on the sides of the box, or by holding down the shift key and using the arrow keys. 
+
+If you click the *show selected cells in GUI* button, then the cells surrounded by the red box will show up as white in the GUI. 
