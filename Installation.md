@@ -29,3 +29,5 @@ Download the package and change directories into the folder, then from there you
 ~~~
 python -m suite2p
 ~~~
+
+You will need to have all the other suite2p dependencies already installed.
