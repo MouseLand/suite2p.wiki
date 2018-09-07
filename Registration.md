@@ -1,0 +1,1 @@
+Registration algorithm and options
