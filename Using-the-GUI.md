@@ -32,7 +32,7 @@ If a 1D external variable is loaded, then the *corr with 1D var* button is activ
 - left click + drag = moves field of view
 - double left click = returns to full view
 - right click = flip selected cell(s) from left<->right,
-    -- or if clicked in fluorescence trace view, will open up "export" option
+    -- or if clicked in trace view, will open up "export" option
 - scroll wheel = zoom in and out
 
 ## Keyboard shortcuts
@@ -56,9 +56,9 @@ You can select multiple cells by holding down CTRL while left-clicking on cells.
 The *draw selection* button activates a box that you can drag and resize to select multiple cells. To delete the box, click the Delete key. *select top n* selects n=X top neurons from the current colormap. For instance, in 'skew' view, *select top n* will select the most skewed neurons. In 'correlation' view, it will choose the most correlated neurons with the currently selected neuron.
 
 
-## Trace view
+## Trace view (bottom row)
 
-When one cell is selected, the fluorescence, neuropil and deconvolved signal are shown for the chosen cell in the bottom row of the GUI. When multiple cells are selected, you can choose what type of signal to view with the drop-down menu in the lower left:
+When one cell is selected, the fluorescence, neuropil and deconvolved traces are shown for the chosen cell in the bottom row of the GUI. When multiple cells are selected, you can choose what type of traces to view with the drop-down menu in the lower left:
 - F: fluorescence
 - Fneu: neuropil fluorescence
 - F - 0.7*Fneu: corrected fluorescence
