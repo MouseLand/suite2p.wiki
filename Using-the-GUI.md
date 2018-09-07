@@ -66,6 +66,8 @@ When one cell is selected, the fluorescence, neuropil and deconvolved signal are
 
 You can resize the trace view with the triangle buttons (bigger = &#9650;, smaller = &#9660;). If multiple cells are selected, you can vary how much the traces overlap with the +/- buttons.
 
+You can select as many cells as you want, but by default only 40 of those will be plotted. You can increase or decrease this number by changing the number in the box below *max # plotted*.
+
 # Classifying cells
 
 suite2p comes with a *built-in* classifier (based on our own manual curation of GCaMP6s imaging of cells in cortex). The *default* classifier is initialized as the *built-in* classifier, but can be modified by the user.
