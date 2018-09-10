@@ -19,11 +19,15 @@ If the reference image doesn't look good, try increasing `ops['nimg_init']`.
 
 ## Registering the frames to the reference image
 
-Once the reference image is obtained, we align each frame to the reference image. We first perform rigid registration (assuming that the whole image shifts by some (dy,dx)), and then optionally after that we perform non-rigid registration (assuming that subsegments of the image shift by separate amounts). To turn on non-rigid registration, set `ops['nonrigid']=True`. We will outline the parameters of each registration step below.
+Once the reference image is obtained, we align each frame to the reference image. The frames are registered in batches of size `ops['batch_size']` (default is 200 frames per batch).
+
+We first perform rigid registration (assuming that the whole image shifts by some (dy,dx)), and then optionally after that we perform non-rigid registration (assuming that subsegments of the image shift by separate amounts). To turn on non-rigid registration, set `ops['nonrigid']=True`. We will outline the parameters of each registration step below.
 
 ### 1. Rigid registration
 
 Rigid registration computes the shifts between the frame and the reference image using phase-correlation. For upsampling (subpixel shifts), we use Kriging interpolation. We have found on simulated data that phase-correlation is more accurate than cross-correlation. [Phase-correlation](https://en.wikipedia.org/wiki/Phase_correlation) is a well-established method to compute the relative movement between two images. Phase-correlation normalizes the Fourier spectra of the images before multiplying them (whereas cross-correlation would just multiply them). This normalization emphasizes the correlation between the higher frequency components of the images, which in most cases makes it more robust to noise.
+
+After computing the shifts, the frames are shifted in the Fourier domain (allowing subpixel shifts of the images). The shifts are saved in `ops['yoff']` and `ops['xoff']` for y and x shifts respectively. The peak of the phase-correlation of each frame with the reference image is saved in `ops['corrXY']`.
 
 ![phase-correlation](https://github.com/MouseLand/suite2p/blob/master/gui_images/phasecorr.PNG)
 
@@ -31,3 +35,5 @@ Rigid registration computes the shifts between the frame and the reference image
 
 
 ### 2. Non-rigid registration (optional)
+
+If you run rigid registration and find that there is still motion in your frames, then you should run non-rigid registration. Non-rigid registration 
