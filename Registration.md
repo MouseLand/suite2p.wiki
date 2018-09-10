@@ -35,4 +35,6 @@ After computing the shifts, the frames are shifted in the Fourier domain (allowi
 
 ### 2. Non-rigid registration (optional)
 
-If you run rigid registration and find that there is still motion in your frames, then you should run non-rigid registration. Non-rigid registration divides the image into subsections and computes the shift of each subsection (called a block) separately. The number of blocks in Y and X to divide the image into can be defined as `ops['nblocks'] = [5,5]`. If Y is the direction of line-scanning for 2p imaging, you may want to divide it more in that direction.
+If you run rigid registration and find that there is still motion in your frames, then you should run non-rigid registration. Non-rigid registration divides the image into subsections and computes the shift of each subsection (called a block) separately. 
+
+The number of blocks in Y and X to divide the image into can be defined as `ops['nblocks'] = [5,5]` which is a list with two elements, one for Y and one for X. If Y is the direction of line-scanning for 2p imaging, you may want to divide it more in that direction. The default fraction of the image that each block takes up is `1.0/(ops['nblocks']-1)`. This can be changed with `ops['block_fraction']` which is also a list with two elements, one for Y and one for X.
