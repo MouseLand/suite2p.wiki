@@ -21,7 +21,7 @@ Once the reference image is obtained, we align each frame to the reference image
 
 ### 1. Rigid registration
 
-Rigid registration computes the shifts between the frame and the reference image using phase-correlation. For upsampling (subpixel shifts), we use Kriging interpolation. We have found on simulated data that phase-correlation is more accurate than cross-correlation. [Phase-correlation](https://en.wikipedia.org/wiki/Phase_correlation) is a well-established method to compute the relative movement between two images. Phase-correlation normalizes the Fourier spectra of the images before multiplying them (whereas cross-correlation would just multiply them). This normalization emphasizes the correlation between the higher frequency components of the images, which in the case of calcium imaging recordings, makes it more robust to noise.
+Rigid registration computes the shifts between the frame and the reference image using phase-correlation. For upsampling (subpixel shifts), we use Kriging interpolation. We have found on simulated data that phase-correlation is more accurate than cross-correlation. [Phase-correlation](https://en.wikipedia.org/wiki/Phase_correlation) is a well-established method to compute the relative movement between two images. Phase-correlation normalizes the Fourier spectra of the images before multiplying them (whereas cross-correlation would just multiply them). This normalization emphasizes the correlation between the higher frequency components of the images, which in most cases makes it more robust to noise.
 
 ![phase-correlation]()
 
