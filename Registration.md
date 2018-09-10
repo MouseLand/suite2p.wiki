@@ -13,6 +13,14 @@ refImg = register.pick_init(ops)
 
 Here is an example reference image on the left, compared to just taking the average of a random subset of frames (on the right):
 
+If the reference image doesn't look good, try increasing `ops['nimg_init']`.
+
 ## Registering the frames to the reference image
 
-### Rigid registration
+Once the reference image is obtained, we align each frame to the reference image. We first perform rigid registration (assuming that the whole image shifts by some (dy,dx)), and then optionally after that we perform non-rigid registration (assuming that subsegments of the image shift by separate amounts). To turn on non-rigid registration, set `ops['nonrigid']=True`. We will outline the parameters of each registration step below.
+
+### 1. Rigid registration
+
+Rigid registration computes the shifts between the frame and the reference image using phase-correlation. For upsampling (subpixel shifts), we use Kriging interpolation. We have found on simulated data that phase-correlation is more accurate than cross-correlation. Phase-correlation is 
+
+### 2. Non-rigid registration (optional)
