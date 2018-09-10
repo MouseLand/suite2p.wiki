@@ -13,6 +13,8 @@ refImg = register.pick_init(ops)
 
 Here is an example reference image on the left, compared to just taking the average of a random subset of frames (on the right):
 
+![bad-refImg](badrefImg.PNG)
+
 If the reference image doesn't look good, try increasing `ops['nimg_init']`.
 
 ## Registering the frames to the reference image
@@ -23,6 +25,6 @@ Once the reference image is obtained, we align each frame to the reference image
 
 Rigid registration computes the shifts between the frame and the reference image using phase-correlation. For upsampling (subpixel shifts), we use Kriging interpolation. We have found on simulated data that phase-correlation is more accurate than cross-correlation. [Phase-correlation](https://en.wikipedia.org/wiki/Phase_correlation) is a well-established method to compute the relative movement between two images. Phase-correlation normalizes the Fourier spectra of the images before multiplying them (whereas cross-correlation would just multiply them). This normalization emphasizes the correlation between the higher frequency components of the images, which in most cases makes it more robust to noise.
 
-![phase-correlation]()
+![phase-correlation](https://github.com/MouseLand/suite2p/blob/master/gui_images/phasecorr.PNG)
 
 ### 2. Non-rigid registration (optional)
