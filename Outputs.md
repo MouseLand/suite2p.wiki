@@ -1,8 +1,61 @@
-Outputs
+## Outputs
 
-F.npy: array of fluorescence traces (ROIs by timepoints)  
-Fneu.npy: array of neuropil fluorescence traces (ROIs by timepoints)  
-spks.npy: array of deconvolved traces (ROIs by timepoints)  
-stat.npy: array of statistics computed for each cell (ROIs by 1)  
-ops.npy: options and intermediate outputs
-iscell.npy: specifies whether an ROI is a cell, first column is 0/1, and second column is probability that the ROI is a cell based on the default classifier
+`F.npy`: array of fluorescence traces (ROIs by timepoints)  
+
+`Fneu.npy`: array of neuropil fluorescence traces (ROIs by timepoints)  
+
+`spks.npy`: array of deconvolved traces (ROIs by timepoints)  
+
+`stat.npy`: list of statistics computed for each cell (ROIs by 1)  
+
+`ops.npy`: options and intermediate outputs (dictionary)
+
+`iscell.npy`: specifies whether an ROI is a cell, first column is 0/1, and second column is probability that the ROI is a cell based on the default classifier
+
+All can be loaded in python with numpy
+~~~python
+import numpy as np
+
+F = np.load('F.npy')
+Fneu = np.load('F.npy')
+spks = np.load('spks.npy')
+stat = np.load('stat.npy')
+ops =  np.load('ops.npy')
+ops = ops.item()
+iscell = np.load('iscell.npy')
+~~~
+
+## stat.npy fields
+
+- ypix: y-pixels of cell
+- xpix: x-pixels of cell
+- med: (y,x) center of cell
+- lam: pixel mask (sum(lam * frames[ypix,xpix,:]) = fluorescence)
+- npix: number of pixels in ROI
+- npix_norm: number of pixels in ROI normalized by the mean of npix across all ROIs
+- radius: estimated radius of cell from 2D Gaussian fit to mask
+- aspect_ratio: ratio between major and minor axes of a 2D Gaussian fit to mask
+- compact: how compact the ROI is (1 is a disk, >1 means less compact)
+- footprint: spatial extent of an ROI's functional signal, including pixels not assigned to the ROI; a threshold of 1/5 of the max is used as a threshold, and the average distance of these pixels from the center is defined as the footprint
+- skew: skewness of neuropil-corrected fluorescence trace
+- std: standard deviation of neuropil-corrected fluorescence trace
+- overlap: which pixels overlap with other ROIs (these are excluded from fluorescence computation)
+- ipix_neuropil: pixels of neuropil mask for this cell
+
+## ops.npy fields
+
+This will include all of the options you ran the pipeline with, including file paths. During the running of the pipeline, some outputs are added to `ops.npy`:
+
+- reg_file: location of registered binary file
+- Ly: size of Y dimension of tiffs/h5
+- Lx: size of X dimension of tiffs/h5
+- nframes: number of frames in recording
+- yrange: valid y-range used for cell detection (excludes edges that were shifted out of the FOV during registration)
+- xrange: valid x-range used for cell detection (excludes edges that were shifted out of the FOV during registration)
+- refImg: reference image used for registration
+- yoff: y-shifts of recording at each timepoint
+- xoff: x-shifts of recording at each timepoint
+- corrXY: peak of phase correlation between frame and reference image at each timepoint
+- meanImg: mean of registered frames
+- meanImgE: a median-filtered version of the mean image
+- Vcorr: correlation map (computed during cell detection)
