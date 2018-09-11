@@ -93,3 +93,8 @@ Go to the "Visualizations" menu and click "Visualize selected cells". If only on
 The red box allows you to zoom in on specific segments of the recording. You can move it by dragging the mouse when in the box, or with the arrow keys. You can resize it by using the diamond handles on the sides of the box, or by holding down the shift key and using the arrow keys. 
 
 If you click the *show selected cells in GUI* button, then the cells surrounded by the red box will show up as white in the GUI. 
+
+## View registered binary
+
+Open the "Registration" menu and click "View registered binary". A window will pop up with the binary file loaded (first row) along with the registration shifts (second row), and the fluorescence of a selected ROI (third row).
+
