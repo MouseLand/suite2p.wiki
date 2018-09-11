@@ -96,5 +96,10 @@ If you click the *show selected cells in GUI* button, then the cells surrounded 
 
 ## View registered binary
 
-Open the "Registration" menu and click "View registered binary". A window will pop up with the binary file loaded (first row) along with the registration shifts (second row), and the fluorescence of a selected ROI (third row).
+Open the "Registration" menu and click "View registered binary". A window will pop up with the binary file loaded (first row) along with the registration shifts (second row), and the fluorescence of a selected ROI (third row). You can select an ROI by typing in the ROI number in the upper right.
 
+You can zoom in and out on any of the plots. The shift plot and the fluorescence plot have linked x-axes. To return to full view, double-click on the plot that you want to recenter.
+
+When not playing the movie, you can click on the shift plot and the fluorescence plot to go to a specific point in time in the movie. You can also seek through the movie by dragging or clicking the slide bar.
+
+![regbin](https://github.com/MouseLand/suite2p/blob/master/gui_images/binary.png)
