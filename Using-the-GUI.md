@@ -1,8 +1,8 @@
 Once you've run the processing, you can open the output `stat.npy` file from the GUI. This allows you to explore the data in depth both spatially and in time. In addition you can classify ROIs as 'cells' or 'NOT cells' (left or right side of screen) and train a classifier to automatically identify the cells as one of these two classes. Note that these categories do not have to be 'cells' and 'NOT cells', they could be 'boutons' and 'NOT boutons', we just chose to say 'cells' because that's the most common ROI studied.
 
-# Different views and colors
+## Different views and colors
 
-## Views
+### Views
 
 To turn off ROIs in views 2-4, uncheck *ROIs on*
 1. *ROIs*: ROIs only are drawn
@@ -11,21 +11,21 @@ To turn off ROIs in views 2-4, uncheck *ROIs on*
 4. *correlation map*: map of correlated pixels shown in background
 5. *mean img (non-functional)*: the non-functional mean image shown in background (if nchannels=2)
 
-## Colors
+### Colors
 
 Randomly colored ROI view is the default view. The other color views color the cells based on their statistics. The values of those statistics are shown in the colorbar below the buttons:
 
 ![colorbar](https://github.com/MouseLand/suite2p/blob/master/gui_images/colorbar.PNG)
 
-### Correlations
+#### Correlations
 
 In correlation color view, the selected cell's activity (or the mean of the selected cells' activities) is correlated with the activity of all the other ROIs. The ROIs are colored according to these correlations. The bin in which to compute the correlations can be chosen (in units of frames). The default bin size is the number of frames per second (`ops['fs']`).
 
 If a 1D external variable is loaded, then the *corr with 1D var* button is activated. The cells are then colored according to their correlation with the external variable. The bin size is determined by the box next to the *correlations* button.
 
-# Buttons / shortcuts for cell selection
+## Buttons / shortcuts for cell selection
 
-## Mouse control
+### Mouse control
 
 - left click = select cell
 - left click + CTRL = select multiple cells
@@ -35,7 +35,7 @@ If a 1D external variable is loaded, then the *corr with 1D var* button is activ
     -- or if clicked in trace view, will open up "export" option
 - scroll wheel = zoom in and out
 
-## Keyboard shortcuts
+### Keyboard shortcuts
 
 - Esc = returns to full view
 - Delete = removes box from *draw selection* from window
@@ -47,7 +47,7 @@ For the letters, just press the letter (do not capitalize)
 - R = correlation map
 - A-K = different color maps
 
-## Multi-cell selection
+### Multi-cell selection
 
 You can select multiple cells by holding down CTRL while left-clicking on cells. If you are in 'cells' or 'NOT cells' view (not 'both' view), then several buttons for multi-cell selection activate.
 
@@ -56,7 +56,7 @@ You can select multiple cells by holding down CTRL while left-clicking on cells.
 The *draw selection* button activates a box that you can drag and resize to select multiple cells. To delete the box, click the Delete key. *select top n* selects n=X top neurons from the current colormap. For instance, in 'skew' view, *select top n* will select the most skewed neurons. In 'correlation' view, it will choose the most correlated neurons with the currently selected neuron.
 
 
-## Trace view (bottom row)
+### Trace view (bottom row)
 
 When one cell is selected, the fluorescence, neuropil and deconvolved traces are shown for the chosen cell in the bottom row of the GUI. When multiple cells are selected, you can choose what type of traces to view with the drop-down menu in the lower left:
 - F: fluorescence
@@ -68,23 +68,23 @@ You can resize the trace view with the triangle buttons (bigger = &#9650;, small
 
 You can select as many cells as you want, but by default only 40 of those will be plotted. You can increase or decrease this number by changing the number in the box below *max # plotted*.
 
-# Classifying cells
+## Classifying cells
 
 suite2p comes with a *built-in* classifier (based on our own manual curation of GCaMP6s imaging of cells in cortex). The *default* classifier is initialized as the *built-in* classifier, but can be modified by the user.
 
 After running suite2p, the cells are automatically classified by the default classifier (at the time of running the pipeline), and these cell probabilities are shown as the colors in the *classifier* view. You can then further manually curate this data (flipping cells left and right depending on your criteria). 
 
-## Adding data to a classifier
+### Adding data to a classifier
 
 You can add this manually curated data to an already built classifier:
 1. Load a classifier by going to the "Classifier" menu and clicking "Load". Choose the *default* classifier, or load another classifier that you've built and saved with the *from file* option.
 2. Click the *add current data to classifier* button. This will either overwrite the classifier file that is loaded, or you can specify a file location for the classifier with this newly added data.
 
-## Building your own classifier
+### Building your own classifier
 
 Go to the "Classifier" menu and click "Build". A window will pop up and in the window you can add datasets as training samples for the classifier. Click the *Load iscell.npy* button and add an `iscell.npy` file. You can add as many as you like, then click *build classifier*, and it will ask you to specify a file location for the new classifier. Then you can load the classifier that you built into the GUI, or you can save it as your default classifier.
 
-# Visualizing activity
+## Visualizing activity
 
 Go to the "Visualizations" menu and click "Visualize selected cells". If only one ROI is selected, then all ROIs in that view (cell or not cell) will be plotted. Otherwise the selected cells are plotted. You can sort the neurons by their principal component weights, or by our algorithm [rastermap](https://github.com/MouseLand/rastermap) by clicking the compute buttons. Once you click the *compute* buttons, they will be grayed out, because you can't compute them again (they won't change). The plot below shows a mesoscope recording sorted by rastermap. You can change between sorting by rastermap and by the PCs by using the drop-down menu.
 
