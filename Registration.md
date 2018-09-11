@@ -27,6 +27,8 @@ We first perform rigid registration (assuming that the whole image shifts by som
 
 Rigid registration computes the shifts between the frame and the reference image using phase-correlation. For upsampling (subpixel shifts), we use Kriging interpolation. We have found on simulated data that phase-correlation is more accurate than cross-correlation. [Phase-correlation](https://en.wikipedia.org/wiki/Phase_correlation) is a well-established method to compute the relative movement between two images. Phase-correlation normalizes the Fourier spectra of the images before multiplying them (whereas cross-correlation would just multiply them). This normalization emphasizes the correlation between the higher frequency components of the images, which in most cases makes it more robust to noise.
 
+You can set a maximum shift size using the option `ops['maxregshift']`. By default, it is 0.1, which means that the maximum shift of the frame from the reference in the Y direction is `0.1 * ops['Ly']` and in X is `0.1 * ops['Lx']` where Ly and Lx are the Y and X sizes of the frame.
+
 After computing the shifts, the frames are shifted in the Fourier domain (allowing subpixel shifts of the images). The shifts are saved in `ops['yoff']` and `ops['xoff']` for y and x shifts respectively. The peak of the phase-correlation of each frame with the reference image is saved in `ops['corrXY']`.
 
 You can run this independently from the pipeline, if you have a reference image (ops requires the parameters nonrigid=False, num_workers, and maxregshift): 
