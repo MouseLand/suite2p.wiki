@@ -36,7 +36,7 @@ refAndMasks = [maskMul,maskOffset,cfRefImg]
 aligned_data, yshift, xshift, corrXY, yxnr = register.phasecorr(data, refAndMasks, ops)
 ~~~
 
-![phase-correlation](https://github.com/MouseLand/suite2p/blob/master/gui_images/phasecorr.PNG)
+![phase-correlation](https://github.com/MouseLand/suite2p/blob/master/gui_images/phasecorr.png)
 
 ###### Correcting rigid motion with subpixel phase correlation. (a) Example frame from a simulation of imaging data, subject to random rigid movement and activity-dependent changes in cellular and extracellular fluorescence. The cell masks were disks distributed randomly over the field of view. (b,c) Mean and standard deviation of fluorescence signal (without image registration). (d) Residual registration error (x offset) as a function of time, for four registration algorithms (standard cross-correlation, cross-correlation with Fourier upsampling, cross-correlation with kriging interpolation and phase correlation with kriging interpolation). Phase correlation with kriging provides best performance. (e) Mean residual error for these four algorithms (averaged over 10 randomized simulations). (f) Runtimes of registration for the four algorithms. Color codes as in d, dashed line indicates identical runtime. (g-n) Mean residual error as a function of eight simulation parameters: (g) pixel noise, (h) cell number, (i) amplitude of cell responses, (j) cell spiking rates, (k) amplitude of mean image, (l) spatial homogeneity of the mean image, (m) amplitude of the neuropil activity, and (n) homogeneity of the neuropil activity. Phase correlation with kriging provides better performance over a wide range of parameter values.
 
