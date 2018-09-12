@@ -43,6 +43,8 @@ aligned_data, yshift, xshift, corrXY, yxnr = register.phasecorr(data, refAndMask
 
 ### 2. Non-rigid registration (optional)
 
+PLEASE WAIT TO USE THIS - we still need to add the smoothing
+
 If you run rigid registration and find that there is still motion in your frames, then you should run non-rigid registration. Non-rigid registration divides the image into subsections and computes the shift of each subsection (called a block) separately. 
 
 The number of blocks in Y and X to divide the image into can be defined as `ops['nblocks'] = [5,5]` which is a list with two elements, one for Y and one for X. If Y is the direction of line-scanning for 2p imaging, you may want to divide it more in that direction. The default fraction of the image that each block takes up is `1.0/(ops['nblocks']-1)`. This can be changed with `ops['block_fraction']` which is also a list with two elements, one for Y and one for X.
