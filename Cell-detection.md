@@ -1,1 +1,17 @@
+In summary, the cell detection algorithm consists of reducing the dimensionality of the data (principal components computation), smoothing spatial principal components, finding peaks in these components, and extending ROIs spatially around these peaks. On each iteration of peak extraction, the neuropil is estimated from large spatial masks and subtracted from the spatial components. This is to improve cell detection and to help avoid extracting neuropil components with large spatial extents.
+
+## SVDs ( = PCs) of data
+
+Before computing the principal components of the movie, we bin the data such that we have at least as many frames to take the SVD of as specified in the option `ops['navg_frames_svd']`. The bin size will be the maximum of `nframes/ops['navg_frames_svd']` and `ops['tau'] * ops['fs']` (the number of samples per transient). We then bin the movie into this bin size and subtract the mean of the binned movie across time. Then we smooth the movie in Y and X with a gaussian filter of standard deviation `sig = ops['diameter']/10`. The we normalize the pixels by their noise variance. The noise variance is variance of each pixel in the movie across time (at least 1e-10). Then we compute the covariance of the movie (`mov @ mov.T`). Then we compute the SVD of the covariance and keep the top `ops['nsvd_for_roi']` spatial components (components that are Y x X).
+
+The function that performs this is `celldetect2.getSVDdata` and it requires the ops described above, and Ly, Lx, yrange, xrange, and a reg_file location.
+
+## Sourcery
+
+After the spatial components are found, we perform an iterative algorithm to find the cells in the components. Each iteration consists of the following steps:
+
+1. **Smoothing of spatial components**: The components are smoothed with a Gaussian filter in Y and X with standard deviation `sig = ops['diameter']`. Note that diameter can be a list (for unequal pixel/um in Y and X). Next the mean of the squared smoothed components is computed. The mean of the squared un-smoothed components is also computed. The *correlation map* is defined as the element-wise division of the smoothed components by the unsmoothed components. The function that computes the correlation map is `celldetect2.getVmap`.
+
+2. **Detection of peaks in correlation map**: On each iteration, up to 100 peaks are extracted from the correlation map. These are the largest remaining peaks such that they are greater than the threshold, which is set to be proportional to the median of the peaks in the whole correlation map: `ops['threshold_scaling'] * np.median(peaks[peaks>1e-4])`.
+
 Algorithm and options
