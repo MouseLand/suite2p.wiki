@@ -9,7 +9,7 @@ There are multiple ways to run the pipeline. In each case, if you have data with
 
 channels are ones-based (channel 1 and 2 NOT 0 and 1).
 
-Note the pipeline allows you to restart it, for instance to run with different cell detection parameters, but it will only work in all cases if you allow registration to complete. If you have a different 'fast_disk' path, and you stop the pipeline before registration completes, then delete the 'suite2p' folder containing your binaries.
+Note the pipeline allows you to restart it, for instance to run with different cell detection parameters, but **ONLY** if you allow the tiffs/h5 to be completely written to the binary files. If you stop the pipeline before the binary writing completes, then delete the 'suite2p' folder in your 'fast_disk' path containing your binaries. Otherwise, the pipeline will error.
 
 ## From the GUI
 
