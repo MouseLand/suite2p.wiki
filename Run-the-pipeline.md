@@ -9,6 +9,8 @@ There are multiple ways to run the pipeline. In each case, if you have data with
 
 channels are ones-based (channel 1 and 2 NOT 0 and 1).
 
+Note the pipeline allows you to restart it, for instance to run with different cell detection parameters, but it will only work in all cases if you allow registration to complete. If you have a different 'fast_disk' path, and you stop the pipeline before registration completes, then delete the 'suite2p' folder containing your binaries.
+
 ## From the GUI
 
 You can run suite2p from the GUI. To open the GUI, run from an Anaconda prompt or the command line (depending on your install/operating system)
@@ -24,6 +26,8 @@ You can choose folders with tiffs (*Add directory to data_path* button, choose t
 OR you can choose an h5 file with a key that contains the data using the *OR add h5 file path* button. The string for the data key will be asked for when you choose an h5 file. The h5 file format is expected to be time x pixels x pixels.
 
 Each of the run options has a tooltip: if you hold your mouse over the word, you'll get information about the option.
+
+You can change these options and save them as the default settings, so that next time you open the GUI your settings are already loaded. The default options file saves in the code directory as 'suite2p/ops/ops.npy'.
 
 ## Without the GUI
 
