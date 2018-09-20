@@ -43,8 +43,11 @@ aligned_data, yshift, xshift, corrXY, yxnr = register.phasecorr(data, refAndMask
 
 ### 2. Non-rigid registration (optional)
 
-PLEASE WAIT TO USE THIS - we still need to add the smoothing
+If you run rigid registration and find that there is still motion in your frames, then you should run non-rigid registration. Non-rigid registration divides the image into subsections and computes the shift of each subsection (called a block) separately. Non-rigid registration will approximately double the registration time.
 
-If you run rigid registration and find that there is still motion in your frames, then you should run non-rigid registration. Non-rigid registration divides the image into subsections and computes the shift of each subsection (called a block) separately. 
+The size of the blocks to divide the image into is defined by `ops['block_size'] = [128,128]` which is the size in Y and X in pixels. If Y is the direction of line-scanning for 2p imaging, you may want to divide it into smaller blocks in that direction.
 
-The number of blocks in Y and X to divide the image into can be defined as `ops['nblocks'] = [5,5]` which is a list with two elements, one for Y and one for X. If Y is the direction of line-scanning for 2p imaging, you may want to divide it more in that direction. The default fraction of the image that each block takes up is `1.0/(ops['nblocks']-1)`. This can be changed with `ops['block_fraction']` which is also a list with two elements, one for Y and one for X.
+Each block is able to shift up to `ops['maxregshiftNR']` pixels in Y and X. We recommend to keep this small unless you're in a very high signal-to-noise ratio regime and your motion is very large.
+
+In a low signal-to-noise ratio regime, there may be blocks which on a given frame do not have sufficient information from which to align with the reference image. We compute a given block's maximum phase correlation with the reference block, and determine how much greater this max is than the surrounding phase correlations. The ratio between these two is defined as the `snr` of that block at that given time point. 
+
