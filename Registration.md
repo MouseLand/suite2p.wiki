@@ -39,9 +39,7 @@ aligned_data, yshift, xshift, corrXY, yxnr = register.phasecorr(data, refAndMask
 ~~~
 
 (figure from bioRxiv preprint [here](https://www.biorxiv.org/content/early/2016/06/30/061507))
-<img src="https://github.com/MouseLand/suite2p/blob/master/gui_images/phasecorr.png" alt="phase-correlation" width="600"/>
-
-###### Correcting rigid motion with subpixel phase correlation. (a) Example frame from a simulation of imaging data, subject to random rigid movement and activity-dependent changes in cellular and extracellular fluorescence. The cell masks were disks distributed randomly over the field of view. (b,c) Mean and standard deviation of fluorescence signal (without image registration). (d) Residual registration error (x offset) as a function of time, for four registration algorithms (standard cross-correlation, cross-correlation with Fourier upsampling, cross-correlation with kriging interpolation and phase correlation with kriging interpolation). Phase correlation with kriging provides best performance. (e) Mean residual error for these four algorithms (averaged over 10 randomized simulations). (f) Runtimes of registration for the four algorithms. Color codes as in d, dashed line indicates identical runtime. (g-n) Mean residual error as a function of eight simulation parameters: (g) pixel noise, (h) cell number, (i) amplitude of cell responses, (j) cell spiking rates, (k) amplitude of mean image, (l) spatial homogeneity of the mean image, (m) amplitude of the neuropil activity, and (n) homogeneity of the neuropil activity. Phase correlation with kriging provides better performance over a wide range of parameter values.
+<img src="https://github.com/MouseLand/suite2p/blob/master/gui_images/phasecorr.png" alt="phase-correlation" width="400"/>
 
 ### 2. Non-rigid registration (optional)
 
@@ -52,4 +50,7 @@ The size of the blocks to divide the image into is defined by `ops['block_size']
 Each block is able to shift up to `ops['maxregshiftNR']` pixels in Y and X. We recommend to keep this small unless you're in a very high signal-to-noise ratio regime and your motion is very large.
 
 In a low signal-to-noise ratio regime, there may be blocks which on a given frame do not have sufficient information from which to align with the reference image. We compute a given block's maximum phase correlation with the reference block, and determine how much greater this max is than the surrounding phase correlations. The ratio between these two is defined as the `snr` of that block at that given time point. 
+
+## Metrics for registration quality
+
 
