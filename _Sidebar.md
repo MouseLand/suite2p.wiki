@@ -10,6 +10,7 @@
     - [Classifying cells](https://github.com/MouseLand/suite2p/wiki/Using-the-GUI#classifying-cells)
     - [Visualizing activity](https://github.com/MouseLand/suite2p/wiki/Using-the-GUI#visualizing-activity)
     - [Registered binary view](https://github.com/MouseLand/suite2p/wiki/Using-the-GUI#view-registered-binary)
+    - [Registration metrics](https://github.com/MouseLand/suite2p/wiki/Using-the-GUI#view-registration-metrics)
 - [Outputs](https://github.com/MouseLand/suite2p/wiki/Outputs)
 
 ### How the pipeline works
