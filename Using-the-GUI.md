@@ -96,10 +96,22 @@ If you click the *show selected cells in GUI* button, then the cells surrounded 
 
 ## View registered binary
 
-Open the "Registration" menu and click "View registered binary". A window will pop up with the binary file loaded (first row) along with the registration shifts (second row), and the fluorescence of a selected ROI (third row). You can select an ROI by typing in the ROI number in the upper right.
+Open the "Registration" menu and click "View registered binary". A window will pop up with the binary file loaded (first row) along with the registration shifts (second row), and the fluorescence of a selected ROI (third row). If ops['keep_movie_raw']=1, then both the unregistered and registered binaries will be shown in the first row. You can select an ROI by typing in the ROI number in the upper right.
 
 You can zoom in and out on any of the plots. The shift plot and the fluorescence plot have linked x-axes. To return to full view, double-click on the plot that you want to recenter.
 
-When not playing the movie, you can click on the shift plot and the fluorescence plot to go to a specific point in time in the movie. You can also seek through the movie by dragging or clicking the slide bar.
+When not playing the movie, you can click on the shift plot and the fluorescence plot to go to a specific point in time in the movie. You can also seek through the movie by clicking the slide bar. The left and right arrow keys will move the slide bar incrementally. The space bar will pause and play the movie.
 
 ![regbin](https://github.com/MouseLand/suite2p/blob/master/gui_images/binary.png)
+
+## View registration metrics
+
+Open the "Registration" menu and click "View registration metrics". A window will pop up with ops['regDX'] and ops['regPC'] plotted. The ops['regPC']'s are computed by taking the principal components of the registered movie. `ops['regPC'][0,0,:,:]` is the average of the top 500 frames of the 1st PC, `ops['regPC'][1,0,:,:]` is the average of the bottom 500 frames of the 1st PC. `ops['regDX']` quantifies the movement in each PC (`iPC`) by registering `ops['regPC'][0,iPC,:,:]` and `ops['regPC'][1,iPC,:,:]` to the reference images and computing the registration shifts.
+
+The first plot in the upper left shows the magnitude of the shifts (both rigid and non-rigid) in the PCs (`ops['regDX']`). The second row of plots are meant to help explore the direction of the PC. The first image is the "difference" between the top and the bottom of the PC. The second image is the "merged" image of the top and bottom of the PC. The third image allows you to flip between the top and bottom PCs using the "play" button.
+
+The left and right arrow keys will change the PC number (or you can type in a number). The space bar will pause and play the movie.
+
+The example below shows a movie that has been rigid registered but not non-rigid registered. The metrics suggest that non-rigid registration should also be performed on this recording.
+
+![regmetrics](https://github.com/MouseLand/suite2p/blob/master/gui_images/reg_metrics.png)
