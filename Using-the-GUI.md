@@ -23,6 +23,10 @@ In correlation color view, the selected cell's activity (or the mean of the sele
 
 If a 1D external variable is loaded, then the *corr with 1D var* button is activated. The cells are then colored according to their correlation with the external variable. The bin size is determined by the box next to the *correlations* button.
 
+#### Correlations with 1D var
+
+You can load an external stimulus or behavioral trace (1D) using "File - Load behavior or stim trace (1D only)". The GUI expects a *.npy file that is the same length as the data in time (F.shape[1] from "F.npy"). You can then look at the correlation of each cell with this trace. And it will be plotted along with the cell traces if you select multiple cells or in the "Visualize" menu.
+
 ## Buttons / shortcuts for cell selection
 
 ### Mouse control
