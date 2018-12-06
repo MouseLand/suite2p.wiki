@@ -12,9 +12,6 @@
 
 `iscell.npy`: specifies whether an ROI is a cell, first column is 0/1, and second column is probability that the ROI is a cell based on the default classifier
 
-If `'save_mat'=1`, then a MATLAB file is created `Fall.mat`. This will contain ops, F, Fneu, stat, spks and iscell. The "iscell" assignments are only saved ONCE when the pipeline is finished running. If you make changes in the GUI to the cell assignments, ONLY `iscell.npy` changes. To load a modified `iscell.npy` into MATLAB, I recommend using this package: [npy-matlab](https://github.com/kwikteam/npy-matlab).
-
-
 All can be loaded in python with numpy
 ~~~python
 import numpy as np
@@ -27,6 +24,10 @@ ops =  np.load('ops.npy')
 ops = ops.item()
 iscell = np.load('iscell.npy')
 ~~~
+
+### MATLAB output
+
+If `'save_mat'=1`, then a MATLAB file is created `Fall.mat`. This will contain ops, F, Fneu, stat, spks and iscell. The "iscell" assignments are only saved ONCE when the pipeline is finished running. If you make changes in the GUI to the cell assignments, ONLY `iscell.npy` changes. To load a modified `iscell.npy` into MATLAB, I recommend using this package: [npy-matlab](https://github.com/kwikteam/npy-matlab).
 
 ## stat.npy fields
 
