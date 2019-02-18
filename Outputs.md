@@ -46,6 +46,8 @@ If `'save_mat'=1`, then a MATLAB file is created `Fall.mat`. This will contain o
 - overlap: which pixels overlap with other ROIs (these are excluded from fluorescence computation)
 - ipix_neuropil: pixels of neuropil mask for this cell
 
+(There is no longer ipix like in the matlab version. In python note you can access a 2D array like X[ys, xs] = lam. In Matlab, this would cause a broadcast of all the pairs of ys and xs, which is why ipix = ys + (xs-1) * Ly was a useful temporary variable to have around for linear indexing into arrays. In Python, the equivalent ipix would be ipix = yx + xs * Lxy.)
+
 ## ops.npy fields
 
 This will include all of the options you ran the pipeline with, including file paths. During the running of the pipeline, some outputs are added to `ops.npy`:
