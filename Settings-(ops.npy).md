@@ -76,7 +76,11 @@ These are the essential settings that are dataset-specific.
 
 - **nsvd_for_roi**: (*int, default: 1000*) maximum number of SVD components to keep for ROI detection.
 
+- **ratio_neuropil**: (*float, default: 6.0) during ROI extraction, the neuropil is estimated using Fourier mode basis functions up to spatial scale of ops['ratio_neuropil'] * ops['diameter'].
+
 ### Signal extraction
+
+- **allow_overlap**: (*bool, default: False*) whether or not to extract signals from pixels which belong to two ROIs. By default, any pixels which belong to two ROIs (overlapping pixels) are excluded from the computation of the ROI trace. 
 
 - **ratio_neuropil_to_cell**: (*float, default: 3*) neuropil for each ROI should have at least as many pixels as ops['ratio_neuropil'] x ROI radius (note neuropil will exclude pixels in other ROIs)
 
@@ -86,9 +90,10 @@ These are the essential settings that are dataset-specific.
 
 - **outer_neuropil_radius**: (*int, default: np.inf*) maximum neuropil radius - this is by default set to infinity, and in that case *ratio_neuropil_to_cell* and *min_neuropil_pixels* are used.
 
+### Spike deconvolution
 
-,'max_overlap','threshold_scaling','smooth_masks','max_iterations','navg_frames_svd','nsvd_for_roi','ratio_neuropil','high_pass']
-        neudeconvkeys = [['allow_overlap','inner_neuropil_radius','min_neuropil_pixels'], ['win_baseline','sig_baseline','prctile_baseline','neucoeff']]
+
+['win_baseline','sig_baseline','prctile_baseline','neucoeff']]
         keys = [tifkeys, outkeys, regkeys, nrkeys, cellkeys, neudeconvkeys]
         labels = ['Main settings',['Output settings','Parallel'],'Registration','Nonrigid','ROI detection',['Extraction/Neuropil','Deconvolution']]
 
