@@ -2,6 +2,8 @@ Here is a summary of all the parameters that the pipeline takes, and its default
 
 ### Main settings
 
+These are the essential settings that are dataset-specific.
+
 - **nplanes**: (*int, default: 1*) each tiff has this many planes in sequence
 
 - **nchannels**: (*int, default: 1*) each tiff has this many channels per plane
@@ -60,7 +62,31 @@ Here is a summary of all the parameters that the pipeline takes, and its default
 
 - **connected**: (*bool, default: True*) whether or not to require ROIs to be fully connected (set to *0* for dendrites/boutons)
 
-- **max_overlap**: (*float, default: 0.75*) ROIs with an overlap of its pixels 
+- **max_overlap**: (*float, default: 0.75*) we allow overlapping ROIs during cell detection. After detection, ROIs with more than ops['max_overlap'] fraction of their pixels overlapping with other cells will be discarded.
+
+- **threshold_scaling**: (*float, default: 1.0*) this controls the threshold at which to detect ROIs (how much the ROIs have to stand out from the noise to be detected). if you set this higher, then fewer ROIs will be detected, and if you set it lower, fewer ROIs will be detected.
+
+- **high_pass**: (*int, default: 100*) running mean subtraction across time with window of size 'high_pass'. Values of less than 10 are recommended for 1P data where there are often large full-field changes in brightness.
+
+- **smooth_masks**: (*bool, default: True*) whether to smooth masks in final pass of cell detection. This is useful especially if you are in a high noise regime.
+
+- **max_iterations**: (*int, default: 20*) how many iterations over which to extract cells - at most ops['max_iterations'], but usually stops before due to ops['threshold_scaling'] criterion.
+
+- **navg_frames_svd**: (*int, default: 5000*) maximum number of binned frames to use for the SVD.
+
+- **nsvd_for_roi**: (*int, default: 1000*) maximum number of SVD components to keep for ROI detection.
+
+### Signal extraction
+
+- **ratio_neuropil_to_cell**: (*float, default: 3*) neuropil for each ROI should have at least as many pixels as ops['ratio_neuropil'] x ROI radius (note neuropil will exclude pixels in other ROIs)
+
+- **min_neuropil_pixels**: (*int, default: 350*) minimum number of pixels used to compute neuropil for each cell
+
+- **inner_neuropil_radius**: (*int, default: 2*) number of pixels to keep between ROI and neuropil donut
+
+- **outer_neuropil_radius**: (*int, default: np.inf*) maximum neuropil radius - this is by default set to infinity, and in that case *ratio_neuropil_to_cell* and *min_neuropil_pixels* are used.
+
+
 ,'max_overlap','threshold_scaling','smooth_masks','max_iterations','navg_frames_svd','nsvd_for_roi','ratio_neuropil','high_pass']
         neudeconvkeys = [['allow_overlap','inner_neuropil_radius','min_neuropil_pixels'], ['win_baseline','sig_baseline','prctile_baseline','neucoeff']]
         keys = [tifkeys, outkeys, regkeys, nrkeys, cellkeys, neudeconvkeys]
