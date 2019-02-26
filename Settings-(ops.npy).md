@@ -46,6 +46,8 @@ Here is a summary of all the parameters that the pipeline takes, and its default
 
 - **reg_tif_chan2**: (*bool, default: False*) whether or not to write the registered binary of the non-functional channel to tiff files
 
+** Non-rigid registration**
+
 - **nonrigid**: (*bool, default: True*) whether or not to perform non-rigid registration, which splits the field of view into blocks and computes registration offsets in each block separately.
 
 - **block_size**: (*two ints, default: [128,128]*) size of blocks for non-rigid registration, in pixels.
@@ -54,8 +56,10 @@ Here is a summary of all the parameters that the pipeline takes, and its default
 
 - **maxregshiftNR**: (*float, default: 5.0*) maximum shift in pixels of a block relative to the rigid shift
 
-        nrkeys = ['nonrigid','block_size','snr_thresh','maxregshiftNR']
-        cellkeys = ['connected','max_overlap','threshold_scaling','smooth_masks','max_iterations','navg_frames_svd','nsvd_for_roi','ratio_neuropil','high_pass']
+### ROI detection
+
+
+['connected','max_overlap','threshold_scaling','smooth_masks','max_iterations','navg_frames_svd','nsvd_for_roi','ratio_neuropil','high_pass']
         neudeconvkeys = [['allow_overlap','inner_neuropil_radius','min_neuropil_pixels'], ['win_baseline','sig_baseline','prctile_baseline','neucoeff']]
         keys = [tifkeys, outkeys, regkeys, nrkeys, cellkeys, neudeconvkeys]
         labels = ['Main settings',['Output settings','Parallel'],'Registration','Nonrigid','ROI detection',['Extraction/Neuropil','Deconvolution']]
