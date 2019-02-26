@@ -28,8 +28,19 @@ Here is a summary of all the parameters that the pipeline takes, and its default
 
 ### Registration
 
-- 
-        regkeys = ['do_registration','align_by_chan','nimg_init', 'batch_size', 'maxregshift','smooth_sigma','keep_movie_raw', 'reg_tif','reg_tif_chan2']
+- **do_registration**: (*bool, default: True*) whether or not to run registration
+
+- **align_by_chan**: (*int, default: 1*) which channel to use for alignment (1-based, so 1 means 1st channel and 2 means 2nd channel). If you have a non-functional channel with something like td-Tomato expression, you may want to use this channel for alignment rather than the functional channel.
+
+- **nimg_init**: (*int, default: 200*) how many frames to use to compute reference image for registration.
+
+- **batch_size**: (*int, default: 200*) how many frames to register simultaneously in each batch. This depends on memory constraints - it will be faster to run if the batch is larger, but it will require more RAM.
+
+- **maxregshift**: (*float, default: 0.1*) the maximum shift as a fraction of the frame size. If the frame is Ly pixels x Lx pixels, then the maximum pixel shift in pixels will be max(Ly,Lx) * ops['maxregshift'].
+
+- **smooth_sigma**: (*float, default: 1.15*) 
+
+,'keep_movie_raw', 'reg_tif','reg_tif_chan2']
         nrkeys = ['nonrigid','block_size','snr_thresh','maxregshiftNR']
         cellkeys = ['connected','max_overlap','threshold_scaling','smooth_masks','max_iterations','navg_frames_svd','nsvd_for_roi','ratio_neuropil','high_pass']
         neudeconvkeys = [['allow_overlap','inner_neuropil_radius','min_neuropil_pixels'], ['win_baseline','sig_baseline','prctile_baseline','neucoeff']]
