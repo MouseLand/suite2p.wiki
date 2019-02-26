@@ -38,9 +38,22 @@ Here is a summary of all the parameters that the pipeline takes, and its default
 
 - **maxregshift**: (*float, default: 0.1*) the maximum shift as a fraction of the frame size. If the frame is Ly pixels x Lx pixels, then the maximum pixel shift in pixels will be max(Ly,Lx) * ops['maxregshift'].
 
-- **smooth_sigma**: (*float, default: 1.15*) 
+- **smooth_sigma**: (*float, default: 1.15*) standard deviation in pixels of the gaussian used to smooth the phase correlation between the reference image and the frame which is being registered. A value of *>4* is recommended for one-photon recordings (with a 512x512 pixel FOV).
 
-,'keep_movie_raw', 'reg_tif','reg_tif_chan2']
+- **keep_movie_raw**: (*bool, default: True*) whether or not to keep the binary file of the non-registered frames. You can view the registered and non-registered binaries together in the GUI in the "View registered binaries" view if you set this to *True*.
+
+- **reg_tif**: (*bool, default: False*) whether or not to write the registered binary to tiff files
+
+- **reg_tif_chan2**: (*bool, default: False*) whether or not to write the registered binary of the non-functional channel to tiff files
+
+- **nonrigid**: (*bool, default: True*) whether or not to perform non-rigid registration, which splits the field of view into blocks and computes registration offsets in each block separately.
+
+- **block_size**: (*two ints, default: [128,128]*) size of blocks for non-rigid registration, in pixels.
+
+- **snr_thresh**: (*float, default: 1.2*) how big the phase correlation peak has to be relative to the noise in the phase correlation map for the block shift to be accepted. In low SNR recordings like one-photon, I'd recommend a larger value like *1.5*, so that block shifts are only accepted if there is significant SNR in the phase correlation.
+
+- **maxregshiftNR**: (*float, default: 5.0*) maximum shift in pixels of a block relative to the rigid shift
+
         nrkeys = ['nonrigid','block_size','snr_thresh','maxregshiftNR']
         cellkeys = ['connected','max_overlap','threshold_scaling','smooth_masks','max_iterations','navg_frames_svd','nsvd_for_roi','ratio_neuropil','high_pass']
         neudeconvkeys = [['allow_overlap','inner_neuropil_radius','min_neuropil_pixels'], ['win_baseline','sig_baseline','prctile_baseline','neucoeff']]
