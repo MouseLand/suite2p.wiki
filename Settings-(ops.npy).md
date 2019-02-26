@@ -14,17 +14,19 @@ Here is a summary of all the parameters that the pipeline takes, and its default
 
 - **fs**: (*float, default: 10.0*) Sampling rate (per plane). For instance, if you have a 10 plane recording acquired at 30Hz, then the sampling rate per plane is 3Hz, so set ops['fs'] = 3.
 
-## Output settings
-
-- **save_mat**: (*bool, default: False*) whether to save the results in matlab format in file "Fall.mat". NOTE the cells you click in the GUI will NOT change "Fall.mat".
-
-- **combined**: (*bool, default: True*) combine results across planes in separate folder "combined" at end of processing. This folder will allow all planes to be loaded into the GUI simultaneously.
+### Parallel settings
 
 - **num_workers**: (*int, default: 0*) How many CPU workers to use during registration. *0* means use all the cores on the computer,  *-1* disables parallelism, and *N* means use N cores.
 
 - **num_workers_roi**: (*int, default: -1*) How many planes to process in parallel (across CPU cores) during ROI detection. This will use significant memory, so only use if you have a decent amount of RAM available. The default of *-1* means only one plane will be processed (no parallelism), *0* means all planes will be processed in parallel, *N* means N planes will be processed in parallel.
 
-## Registration
+### Output settings
+
+- **save_mat**: (*bool, default: False*) whether to save the results in matlab format in file "Fall.mat". NOTE the cells you click in the GUI will NOT change "Fall.mat".
+
+- **combined**: (*bool, default: True*) combine results across planes in separate folder "combined" at end of processing. This folder will allow all planes to be loaded into the GUI simultaneously.
+
+### Registration
 
 - 
         regkeys = ['do_registration','align_by_chan','nimg_init', 'batch_size', 'maxregshift','smooth_sigma','keep_movie_raw', 'reg_tif','reg_tif_chan2']
