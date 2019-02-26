@@ -26,4 +26,6 @@ and it will install along with it the following dependencies if you don't alread
 - [h5py](https://www.h5py.org/)
 - [scikit-image](https://scikit-image.org/)
 - [scikit-learn](http://scikit-learn.org/stable/)
+- [scanimage-tiff-reader](http://scanimage.gitlab.io/ScanImageTiffReaderDocs/)
+- [natsort](https://natsort.readthedocs.io/en/master/)
 - [matplotlib](https://matplotlib.org/) (not for plotting (only using hsv_to_rgb and colormap function), should not conflict with PyQt5)
