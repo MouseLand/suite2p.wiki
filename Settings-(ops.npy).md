@@ -92,49 +92,14 @@ These are the essential settings that are dataset-specific.
 
 ### Spike deconvolution
 
+We neuropil-correct the trace Fout = F - ops['neucoeff'] * Fneu, and then baseline-correct these traces with an ops['baseline'] filter, and then detect spikes.
 
-['win_baseline','sig_baseline','prctile_baseline','neucoeff']]
-        keys = [tifkeys, outkeys, regkeys, nrkeys, cellkeys, neudeconvkeys]
-        labels = ['Main settings',['Output settings','Parallel'],'Registration','Nonrigid','ROI detection',['Extraction/Neuropil','Deconvolution']]
+- **neucoeff**: (*float, default: 0.7*) neuropil coefficient for all ROIs.
 
+- **baseline**: (*string, default 'maximin'*) how to compute the baseline of each trace. This baseline is then subtracted from each cell. *'maximin'* computes a moving baseline by filtering the data with a Gaussian of width ops['sig_baseline'] * ops['fs'], and then minimum filtering with a window of ops['win_baseline'] * ops['fs'], and then maximum filtering with the same window. *'constant'* computes a constant baseline by filtering with a Gaussian of width ops['sig_baseline'] * ops['fs'] and then taking the minimum value of this filtered trace. *'constant_percentile'* computes a constant baseline by taking the ops['prctile_baseline'] percentile of the trace.
 
-        tooltips = ['',
-                    '',
-                    'this channel is used to extract functional ROIs (1-based)',
-                    'approximate diameter of ROIs in pixels (can input two numbers separated by a comma for elongated ROIs)',
-                    'timescale of sensor in deconvolution (in seconds)',
-                    'sampling rate (per plane)',
-                    'if 1, binary file is deleted after processing is complete',
-                    'save output also as mat file "Fall.mat"',
-                    'combine results across planes in separate folder "combined" at end of processing',
-                    '0 to select num_cores, -1 to disable parallelism, N to enforce value',
-                    'ROI detection parallelism: 0 to select number of planes, -1 to disable parallelism, N to enforce value',
-                    'if 1, registration is performed',
-                    'when multi-channel, you can align by non-functional channel (1-based)',
-                    '# of subsampled frames for finding reference image',
-                    'number of frames per batch',
-                    'max allowed registration shift, as a fraction of frame max(width and height)',
-                    '1.15 good for 2P recordings, recommend >5 for 1P recordings',
-                    'if 1, unregistered binary is kept in a separate file data_raw.bin',
-                    'if 1, registered tiffs are saved',
-                    'if 1, registered tiffs of channel 2 (non-functional channel) are saved',
-                    'whether to use nonrigid registration (splits FOV into blocks of size block_size)',
-                    'block size in number of pixels in Y and X (two numbers separated by a comma)',
-                    'if any nonrigid block is below this threshold, it gets smoothed until above this threshold. 1.0 results in no smoothing',
-                    'maximum *pixel* shift allowed for nonrigid, relative to rigid',
-                    'whether or not to require ROIs to be fully connected (set to 0 for dendrites/boutons)',
-                    'ROIs with greater than this overlap as a fraction of total pixels will be discarded',
-                    'adjust the automatically determined threshold by this scalar multiplier',
-                    'whether to smooth masks in final pass of cell detection',
-                    'maximum number of iterations for ROI detection',
-                    'max number of binned frames for the SVD',
-                    'max number of SVD components to keep for ROI detection',
-                    'ratio between neuropil basis size and cell radius',
-                    'running mean subtraction with window of size "high_pass" (use low values for 1P)',
-                    'allow shared pixels to be used for fluorescence extraction from overlapping ROIs (otherwise excluded from both ROIs)',
-                    'number of pixels between ROI and neuropil donut',
-                    'minimum number of pixels in the neuropil',
-                    'window for maximin',
-                    'smoothing constant for gaussian filter',
-                    'smoothing constant for gaussian filter',
-                    'neuropil coefficient']
+- **win_baseline**: (*float, default: 60.0*) window for maximin filter in seconds
+
+- **sig_baseline**: (*float, default: 10.0*) Gaussian filter width in seconds, used before maximin filtering or taking the minimum value of the trace, ops['baseline'] = 'maximin' or 'constant'.
+
+- **prctile_baseline**: (*float, optional, default: 8*) percentile of trace to use as baseline if ops['baseline'] = 'constant_percentile'.
