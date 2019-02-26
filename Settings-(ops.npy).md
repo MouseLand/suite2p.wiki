@@ -2,20 +2,31 @@ Here is a summary of all the parameters that the pipeline takes, and its default
 
 ### Main settings
 
-**nplanes**: (*default: 1*) each tiff has this many planes in sequence
+- **nplanes**: (*int, default: 1*) each tiff has this many planes in sequence
 
-**nchannels**: (*default: 1*) each tiff has this many channels per plane
+- **nchannels**: (*int, default: 1*) each tiff has this many channels per plane
 
-**functional_chan**: (*default: 1*) each tiff has this many channels per plane
+- **functional_chan**: (*int, default: 1*) this channel is used to extract functional ROIs (1-based, so 1 means first channel, and 2 means second channel)
 
-**diameter**: (*default: 1*) each tiff has this many channels per plane
+- **diameter**: (*float, default: 12.0*) this is the main parameter for cell detection, 2-dimensional if Y and X are different (e.g. [6,12]). This is the expected cell size in pixels. In the GUI, to input two numbers, enter them separated by a comma (NO brackets).
 
-**tau**: (*default: 1*) each tiff has this many channels per plane
+- **tau**: (*float, default: 1.0*) The timescale of the sensor (in seconds), used for deconvolution kernel. The kernel is fixed to have this decay and is not fit to the data.
+
+- **fs**: (*float, default: 10.0*) Sampling rate (per plane). For instance, if you have a 10 plane recording acquired at 30Hz, then the sampling rate per plane is 3Hz, so set ops['fs'] = 3.
 
 ## Output settings
 
-tifkeys = ['nplanes','nchannels','functional_chan','diameter','tau','fs','delete_bin']
-        outkeys = [['save_mat','combined'],['num_workers','num_workers_roi']]
+- **save_mat**: (*bool, default: False*) whether to save the results in matlab format in file "Fall.mat". NOTE the cells you click in the GUI will NOT change "Fall.mat".
+
+- **combined**: (*bool, default: True*) combine results across planes in separate folder "combined" at end of processing. This folder will allow all planes to be loaded into the GUI simultaneously.
+
+- **num_workers**: (*int, default: 0*) How many CPU workers to use during registration. *0* means use all the cores on the computer,  *-1* disables parallelism, and *N* means use N cores.
+
+- **num_workers_roi**: (*int, default: -1*) How many planes to process in parallel (across CPU cores) during ROI detection. This will use significant memory, so only use if you have a decent amount of RAM available. The default of *-1* means only one plane will be processed (no parallelism), *0* means all planes will be processed in parallel, *N* means N planes will be processed in parallel.
+
+## Registration
+
+- 
         regkeys = ['do_registration','align_by_chan','nimg_init', 'batch_size', 'maxregshift','smooth_sigma','keep_movie_raw', 'reg_tif','reg_tif_chan2']
         nrkeys = ['nonrigid','block_size','snr_thresh','maxregshiftNR']
         cellkeys = ['connected','max_overlap','threshold_scaling','smooth_masks','max_iterations','navg_frames_svd','nsvd_for_roi','ratio_neuropil','high_pass']
