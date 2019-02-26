@@ -46,7 +46,7 @@ Here is a summary of all the parameters that the pipeline takes, and its default
 
 - **reg_tif_chan2**: (*bool, default: False*) whether or not to write the registered binary of the non-functional channel to tiff files
 
-** Non-rigid registration**
+*Non-rigid registration*
 
 - **nonrigid**: (*bool, default: True*) whether or not to perform non-rigid registration, which splits the field of view into blocks and computes registration offsets in each block separately.
 
