@@ -1,8 +1,8 @@
-# Input format
+## Input format
 
 This applies to all file types! 
 
-## Directory structure
+### Directory structure
 
 suite2p looks for all tiffs/hdf5 in the folders listed in `ops['data_path']`. If you want suite2p to look in those folders AND all their children folders, set `ops['look_one_level_down']=True`. If you want suite2p to only look at some of the folder's children, then set `ops['subfolders']` to those folder names.
 
@@ -10,7 +10,7 @@ If you want suite2p to only use specific tiffs in ONE folder, then set the data 
 
 See examples in this [notebook](https://github.com/MouseLand/suite2p/blob/master/jupyter/run_pipeline_tiffs_or_batch.ipynb).
 
-## Frame ordering
+### Frame ordering
 
 If you have data with multiple planes and/or multiple channels, suite2p expects the frames to be interleaved, e.g.
 - frame0 = time0_plane0_channel1
@@ -23,9 +23,9 @@ If you have data with multiple planes and/or multiple channels, suite2p expects 
 
 channels are ones-based (channel 1 and 2 NOT 0 and 1).
 
-# Different file types
+## Different file types
 
-## Tiffs
+### Tiffs
 
 Most tiffs should work out of the box. suite2p relies on two external tiff readers: [scanimage-tiff-reader](http://scanimage.gitlab.io/ScanImageTiffReaderDocs/) and [sklearn.external.tifffile](http://scikit-image.org/docs/dev/api/skimage.external.tifffile.html). The default is the scanimage one, but it will use the other one if it errors.
 
@@ -33,10 +33,12 @@ You can use single-page tiffs. These will work out of the box if they end in *.t
 
 If you save a stack of tiffs using ImageJ, and it's larger than 4GB, then it won't run through suite2p anymore. A work-around is to save as an OME-TIFF in FIJI: "File->save as->OME-TIFF->compression type uncompressed" in FIJI (thanks @kylemxm! see issue [here](https://github.com/MouseLand/suite2p/issues/135#issuecomment-467244278)).
 
-## Thorlabs raw files
+### Thorlabs raw files
 
 Christoph Schmidt-Hieber (@neurodroid) has written [haussmeister](https://github.com/neurodroid/haussmeister) which can load and convert ThorLabs *.raw files to suite2p binary files! suite2p will automatically use this if you have pip installed it (`pip install haussmeister`).
 
-## HDF5 files (and *.sbx)
+### HDF5 files (and *.sbx)
 
 These should work out of the box, but are less well-tested. Dario Ringach has a utility to convert neurolabware *.sbx files to *.h5 files (see blog post [here](https://scanbox.org/2018/08/29/using-suite2p-with-scanbox/)).
+
+If you have multiple *.h5 files, then put them all in the same direction. Then for your 'h5path' set it to one of those *.h5 files. Then if ops['look_one_level_down'] = 1, it processes ALL the h5 files in that same directory. Also make sure they all have the same key for the data.
