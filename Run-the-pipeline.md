@@ -29,7 +29,7 @@ OR you can choose an h5 file with a key that contains the data using the *OR add
 
 Each of the run options has a tooltip: if you hold your mouse over the word, you'll get information about the option.
 
-You can change these options and save them as the default settings, so that next time you open the GUI your settings are already loaded. The default options file saves in the code directory as 'suite2p/ops/ops.npy'.
+You can change these options and save them as the default settings, so that next time you open the GUI your settings are already loaded. The default options file saves in the code directory as 'suite2p/ops/ops_user.npy'. The built-in defaults are saved at 'suite2p/ops/ops.npy'.
 
 ## Without the GUI
 
