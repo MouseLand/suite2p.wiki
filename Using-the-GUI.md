@@ -13,9 +13,11 @@ To turn off ROIs in views 2-4, uncheck *ROIs on*
 
 ### Colors
 
-Randomly colored ROI view is the default view. The other color views color the cells based on their statistics. The values of those statistics are shown in the colorbar below the buttons:
+![colorbar](https://github.com/MouseLand/suite2p/blob/master/gui_images/newcolors.PNG)
 
-![colorbar](https://github.com/MouseLand/suite2p/blob/master/gui_images/colorbar.PNG)
+Randomly colored ROI view is the default view. The ROIs in the random view are colored between purple and yellow, with red reserved for ROIs assigned to be RED based on the non-functional channel (you can change the threshold for calling a cell RED with the number next to the chan2 prob button). The other color views color the ROIs based on their statistics. The values of those statistics are shown in the colorbar below the buttons.
+
+Here is more info about the less explanatory views:
 
 #### Correlations
 
@@ -26,6 +28,12 @@ If a 1D external variable is loaded, then the *corr with 1D var* button is activ
 #### Correlations with 1D var
 
 You can load an external stimulus or behavioral trace (1D) using "File - Load behavior or stim trace (1D only)". The GUI expects a *.npy file that is the same length as the data in time (F.shape[1] from "F.npy"). You can then look at the correlation of each cell with this trace. And it will be plotted along with the cell traces if you select multiple cells or in the "Visualize" menu.
+
+#### Rastermap / custom
+
+Rastermap: Click 'Visualize selected cells' in the Visualizations menu and run rastermap on the cells. The selected cells (which could be all cells on LEFT or RIGHT) will then be colored based on their position in the rastermap.
+
+Custom map: Use 'Load custom hue' in the Visualizations menu to load a *.npy file with the same number of values as ROIs (length of stat) and these values will become the hues of the cells (scaled to between 0 and 1) for the HSV map. If you do rastermap after this then the colors will change and vice versa this will overwrite the rastermap colors.
 
 ## Buttons / shortcuts for cell selection
 
