@@ -9,7 +9,7 @@ suite2p is an imaging processing pipeline written in Python 3 which includes the
 - Spike detection 
 - Visualization GUI
 
-For examples of how the output looks and how the GUI works, check out this twitter [thread](https://twitter.com/marius10p/status/1032804776633880583).
+For examples of how the output looks and how the GUI works, check out this twitter [**thread**](https://twitter.com/marius10p/status/1032804776633880583).
 
 This code was written by Carsen Stringer and Marius Pachitariu. For support, please open an [issue](https://github.com/MouseLand/suite2p/issues).
 
