@@ -54,3 +54,5 @@ In a low signal-to-noise ratio regime, there may be blocks which on a given fram
 ## Metrics for registration quality
 
 
+
+Here's a twitter [thread](https://twitter.com/marius10p/status/1051494533786193920) with multiple examples.
