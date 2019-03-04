@@ -12,7 +12,10 @@ These are the essential settings that are dataset-specific.
 
 - **diameter**: (*float, default: 12.0*) this is the main parameter for cell detection, 2-dimensional if Y and X are different (e.g. [6,12]). This is the expected cell size in pixels. In the GUI, to input two numbers, enter them separated by a comma (NO brackets).
 
-- **tau**: (*float, default: 1.0*) The timescale of the sensor (in seconds), used for deconvolution kernel. The kernel is fixed to have this decay and is not fit to the data.
+- **tau**: (*float, default: 1.0*) The timescale of the sensor (in seconds), used for deconvolution kernel. The kernel is fixed to have this decay and is not fit to the data. We recommend:
+     - 0.7 for GCaMP6f
+     - 1.25 for GCaMP6m
+     - 2.0 for GCaMP6s
 
 - **fs**: (*float, default: 10.0*) Sampling rate (per plane). For instance, if you have a 10 plane recording acquired at 30Hz, then the sampling rate per plane is 3Hz, so set ops['fs'] = 3.
 
