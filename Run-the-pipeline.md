@@ -22,7 +22,7 @@ suite2p will make the folders for you if they don't exist.
 
 * To **re-run the pipeline with different cell detection parameters** but the same registration, you need to not move the 'suite2p' folder, and specify the same data, save, and fast_disk paths in the GUI. If you click run with these specified, the pipeline should find the registered binary file and process from that. If it finds the binary but decides to run registration, you can force registration off with 'do_registration'=0.
 
-## From the GUI
+## Run from the GUI
 
 You can run suite2p from the GUI. To open the GUI, run from an Anaconda prompt or the command line (depending on your install/operating system)
 ~~~
@@ -40,7 +40,7 @@ Each of the run options has a tooltip: if you hold your mouse over the word, you
 
 You can change these options and save them as the default settings, so that next time you open the GUI your settings are already loaded. The default options file saves in the code directory as 'suite2p/ops/ops_user.npy'. The built-in defaults are saved at 'suite2p/ops/ops.npy'.
 
-## Without the GUI
+## Run without the GUI
 
 ### Jupyter notebook
 
