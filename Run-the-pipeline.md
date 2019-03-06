@@ -9,7 +9,7 @@ There are multiple ways to run the pipeline. In each case, if you have data with
 
 channels are ones-based (channel 1 and 2 NOT 0 and 1).
 
-## Save paths
+### Choosing save paths
 
 By default, all the outputs of suite2p are saved in the same folder as `ops['data_path'][0]`. You can choose where the output of suite2p is saved with `ops['save_path0']`. This will also be where the binary file 'data.bin' is saved. You can alternatively choose a different path for the binary file 'data.bin' - this is recommended to be an SSD because it will be faster to process this way. NOTE that the folder created will be called 'suite2p'. If you want to keep different experiments in different save paths you need to say for instance:
 ```
