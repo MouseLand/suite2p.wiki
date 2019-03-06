@@ -9,6 +9,15 @@ There are multiple ways to run the pipeline. In each case, if you have data with
 
 channels are ones-based (channel 1 and 2 NOT 0 and 1).
 
+## Save paths
+
+By default, all the outputs of suite2p are saved in the same folder as `ops['data_path'][0]`. You can choose where the output of suite2p is saved with `ops['save_path0']`. This will also be where the binary file 'data.bin' is saved. You can alternatively choose a different path for the binary file 'data.bin' - this is recommended to be an SSD because it will be faster to process this way. NOTE that the folder created will be called 'suite2p'. If you want to keep different experiments in different save paths you need to say for instance:
+```
+ops['data_path'] = ['/home/carsen/dm11/data/EXP/GT1/2019-02-15/'] # this is on a remote server
+ops['save_path0'] = '/media/carsen/SSD/BIN/GT1/2019-02-15' # this is a specific folder for the expt
+```
+suite2p will make the folders for you if they don't exist.
+
 * Note the pipeline allows you to restart it, for instance to run with different cell detection parameters, but **ONLY** if you allow the tiffs/h5 to be completely written to the binary files. If you stop the pipeline before the binary writing completes, then delete the 'suite2p' folder in your 'fast_disk' path containing your binaries. Otherwise, the pipeline will fail.
 
 * To **re-run the pipeline with different cell detection parameters** but the same registration, you need to not move the 'suite2p' folder, and specify the same data, save, and fast_disk paths in the GUI. If you click run with these specified, the pipeline should find the registered binary file and process from that. If it finds the binary but decides to run registration, you can force registration off with 'do_registration'=0.
