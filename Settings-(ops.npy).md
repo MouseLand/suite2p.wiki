@@ -19,7 +19,7 @@ These are the essential settings that are dataset-specific.
 
 - **fs**: (*float, default: 10.0*) Sampling rate (per plane). For instance, if you have a 10 plane recording acquired at 30Hz, then the sampling rate per plane is 3Hz, so set ops['fs'] = 3.
 
-- **do_bidiphase**: (*bool, default: False*) whether or not to compute bidirectional phase offset from misaligned line scanning experiment (applies to 2P recordings only). The pipeline will estimate a bidirectional phase offset for you if this is set to 1 (and ops['bidiphase']=0), and then apply this computed offset.
+- **do_bidiphase**: (*bool, default: False*) whether or not to compute bidirectional phase offset from misaligned line scanning experiment (applies to 2P recordings only). suite2p will estimate the bidirectional phase offset from ops['nimg_init'] frames if this is set to 1 (and ops['bidiphase']=0), and then apply this computed offset to all frames.
 
 - **bidiphase**: (*int, default: 0*) bidirectional phase offset from line scanning (set by user). If set to any value besides 1, then this offset is used and applied to all frames in the recording.
 
