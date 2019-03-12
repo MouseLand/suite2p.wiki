@@ -21,7 +21,7 @@ These are the essential settings that are dataset-specific.
 
 - **do_bidiphase**: (*bool, default: False*) whether or not to compute bidirectional phase offset from misaligned line scanning experiment (applies to 2P recordings only). suite2p will estimate the bidirectional phase offset from ops['nimg_init'] frames if this is set to 1 (and ops['bidiphase']=0), and then apply this computed offset to all frames.
 
-- **bidiphase**: (*int, default: 0*) bidirectional phase offset from line scanning (set by user). If set to any value besides 1, then this offset is used and applied to all frames in the recording.
+- **bidiphase**: (*int, default: 0*) bidirectional phase offset from line scanning (set by user). If set to any value besides 0, then this offset is used and applied to all frames in the recording.
 
 ### Parallel settings
 
