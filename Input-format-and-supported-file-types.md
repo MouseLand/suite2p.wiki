@@ -33,6 +33,8 @@ You can use single-page tiffs. These will work out of the box if they end in *.t
 
 If you save a stack of tiffs using ImageJ, and it's larger than 4GB, then it won't run through suite2p anymore. A work-around is to save as an OME-TIFF in FIJI: "File->save as->OME-TIFF->compression type uncompressed" in FIJI (thanks @kylemxm! see issue [here](https://github.com/MouseLand/suite2p/issues/135#issuecomment-467244278)).
 
+If you have old Scanimage tiffs (version <5) that are larger than 2GB, then most tiff readers will not work. @elhananby has recommended this [repository](https://github.com/dgreenberg/read_patterned_tifdata) for reading the data into matlab (see issue [here](https://github.com/MouseLand/suite2p/issues/149#issuecomment-473862374)). After reading it into matlab, you can re-save the tiff in a format that imageJ and suite2p can recognize (see matlab tiff writing [here](https://www.mathworks.com/help/matlab/ref/tiff.write.html)). 
+
 ### Thorlabs raw files
 
 Christoph Schmidt-Hieber (@neurodroid) has written [haussmeister](https://github.com/neurodroid/haussmeister) which can load and convert ThorLabs *.raw files to suite2p binary files! suite2p will automatically use this if you have pip installed it (`pip install haussmeister`).
