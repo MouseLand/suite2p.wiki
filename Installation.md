@@ -4,24 +4,42 @@ From a command line terminal, type:
 ~~~~
 pip install suite2p
 ~~~~
-If this fails, you might not have Python 3 (or pip, or a recent enough version of pip). You'll need to install a distribution of Python like [Anaconda](https://www.anaconda.com/download/). Choose **Python 3.x** for your operating system. You might need to use an anaconda prompt if you did not add anaconda to the path. Try "pip install suite2p" again. If it still fails, there might be some interaction between pre-installed dependencies and the ones Suite2p needs. First thing to try is 
+If this fails, you might not have Python 3 (or pip, or a recent enough version of pip). You'll need to install a distribution of Python like [Anaconda](https://www.anaconda.com/download/). We **highly** recommend Anaconda if you're using Windows. Choose **Python 3.x** for your operating system. You might need to use an anaconda prompt if you did not add anaconda to the path. Try "pip install suite2p" again. If it still fails, there might be some interaction between pre-installed dependencies and the ones Suite2p needs. First thing to try is 
 ~~~~
-python -m pip install --upgrade pip
+pip install --upgrade pip
 ~~~~
-And try "pip install suite2p" again. If it still fails, install Anaconda, and use the Anaconda command prompt to have a clean environment. Alternatively, if you already have Anaconda, create a new conda environment just for suite2p with 
+And try "pip install suite2p" again. If it still fails, install Anaconda, and use the Anaconda command prompt to have a clean environment. Alternatively, if you already have Anaconda, create a clean conda environment just for suite2p with 
 ~~~~
 conda create --name suite2p
 (source) activate suite2p 
 pip install suite2p
 ~~~~
-If you choose this path, you will need to "(source) activate suite2p" every time you use suite2p. Omit the "source" on Windows.
+Omit the "source" on Windows. If you install in this way, you will need to "(source) activate suite2p" every time you use suite2p. 
 
-To upgrade a current install of suite2p to the latest version (package page [here](https://pypi.org/project/suite2p/)), run the following command:
+To upgrade suite2p (package [here](https://pypi.org/project/suite2p/)), run:
 ~~~~
 pip install suite2p --upgrade
 ~~~~
 
-If you are on Yosemite Mac OS, PyQt doesn't work, and you won't be able to install suite2p. More recent versions of Mac OS work. 
+If when running `python -m suite2p`, you receive the error: `No module named PyQt5.sip`, then try uninstalling and reinstalling pyqt5 (and/or creating a specific environment just for suite2p)
+~~~
+pip uninstall pyqt5 pyqt5-tools
+pip install pyqt5 pyqt5-tools pyqt5.sip
+~~~
+
+If when running `python -m suite2p`, you receive an error associated with **matplotlib**, try upgrading it:
+~~~
+pip install matplotlib --upgrade
+~~~
+
+To export views in the GUI, you can right-click. Exporting to 'svg' will work with the latest release of pyqtgraph. However, to export to different file types (like png or tiff, see [issue](https://github.com/MouseLand/suite2p/issues/44)), you will need to install the development version of pyqtgraph yourself by
+~~~
+pip install git+https://github.com/pyqtgraph/pyqtgraph
+~~~
+
+If you are on Yosemite Mac OS, then PyQt doesn't work, and you won't be able to install suite2p. More recent versions of Mac OS work. 
+
+The software has been heavily tested on Windows 10 and Ubuntu 18.04, and less well tested on Mac OS. Please post an issue if you have installation problems. Here's an issue for **Mac** users with some more [info](https://github.com/MouseLand/suite2p/issues/119).
 
 # Use package from github
 
