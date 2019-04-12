@@ -14,6 +14,7 @@
     - [Registered binary view](https://github.com/MouseLand/suite2p/wiki/Using-the-GUI#view-registered-binary)
     - [Registration metrics](https://github.com/MouseLand/suite2p/wiki/Using-the-GUI#view-registration-metrics)
 - [Outputs](https://github.com/MouseLand/suite2p/wiki/Outputs)
+- [Multiday recordings](https://github.com/MouseLand/suite2p/wiki/Multiday-recordings)
 
 ### How the pipeline works
 
