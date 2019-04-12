@@ -25,9 +25,13 @@ If you are on Yosemite Mac OS, PyQt doesn't work, and you won't be able to insta
 
 # Use package from github
 
-Download the package and change directories into the folder, then from there you can run
-~~~
-python -m suite2p
-~~~
+You can run the "pip" installed package from any folder. You can run the github version (and its various branches) without "pip" installation, but you have to be in the repository folder to run suite2p. The github version will not mess with your "pip" installed version, it will just be a different folder on your computer. To be able to checkout different branches of suite2p you will need **git** installed. Once you have git installed, clone the repository using "git clone https://github.com/MouseLand/suite2p.git", and run "python -m suite2p". It may have some dependencies that are missing ("pip install scanimage-tiff-reader" might be necessary).
 
-You will need to have all the other suite2p dependencies already installed.
+If you want to use a different branch then say the following:
+```
+git fetch --all
+git checkout sparse_mode
+``` 
+Here are more detailed instructions [here](https://www.atlassian.com/git/tutorials/using-branches/git-checkout) under **git checkout a remote branch**
+
+Now you're in a specific branch and can run "python -m suite2p" again, and you'll be running this branch's code.
