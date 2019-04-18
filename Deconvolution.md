@@ -15,11 +15,11 @@ import numpy as np
 
 tau = 1.0 # timescale of indicator
 fs = 30.0 # sampling rate in Hz
+neucoeff = 0.7 # neuropil coefficient 
 # for computing and subtracting baseline
 baseline = 'maximin' # take the running max of the running min after smoothing with gaussian
 sig_baseline = 10.0 # in bins, standard deviation of gaussian with which to smooth
 win_baseline = 60.0 # in seconds, window in which to compute max/min filters
-neucoeff = 0.7 # neuropil coefficient 
 
 ops = {'tau': tau, 'fs': fs, 'neucoeff': neucoeff, 
        'baseline': baseline, 'sig_baseline': sig_baseline, 'win_baseline': win_baseline}
