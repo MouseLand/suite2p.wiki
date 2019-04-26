@@ -43,4 +43,4 @@ Christoph Schmidt-Hieber (@neurodroid) has written [haussmeister](https://github
 
 These should work out of the box, but are less well-tested. Dario Ringach has a utility to convert neurolabware *.sbx files to *.h5 files (see blog post [here](https://scanbox.org/2018/08/29/using-suite2p-with-scanbox/)).
 
-If you have multiple *.h5 files, then put them all in the same direction. Then for your 'h5path' set it to one of those *.h5 files. Then if ops['look_one_level_down'] = 1, it processes ALL the h5 files in that same directory. Also make sure they all have the same key for the data.
+If you have multiple *.h5 files, then put them all in the same directory. Then for your 'h5path' set it to one of those *.h5 files. Then if ops['look_one_level_down'] = 1, it processes ALL the h5 files in that same directory. Also make sure they all have the same key for the data.
