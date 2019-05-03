@@ -29,6 +29,10 @@ iscell = np.load('iscell.npy')
 
 If `'save_mat'=1`, then a MATLAB file is created `Fall.mat`. This will contain ops, F, Fneu, stat, spks and iscell. The "iscell" assignments are only saved ONCE when the pipeline is finished running. If you make changes in the GUI to the cell assignments, ONLY `iscell.npy` changes. To load a modified `iscell.npy` into MATLAB, I recommend using this package: [npy-matlab](https://github.com/kwikteam/npy-matlab).
 
+## multichannel recordings
+
+Cells are detected on the ops['functional_chan'] and the fluorescence signals are extracted from both channels. The functional channel signals are saved to `F.npy` and `F_neu.npy`, and non-functional channel signals are saved to `F_chan2.npy` and `Fneu_chan2.npy`.
+
 ## stat.npy fields
 
 - ypix: y-pixels of cell
