@@ -1,4 +1,6 @@
-## Make an environment
+**How to install**
+
+### 1) make an environment
 
 Install an [Anaconda](https://www.anaconda.com/download/) distribution of Python -- Choose **Python 3.x** and your operating system.You might need to use an anaconda prompt if you did not add anaconda to the path.
 
@@ -10,7 +12,7 @@ conda activate suite2p
 
 This creates an environment - you will always have to run **conda activate suite2p** before you run suite2p. We will only support users using conda going forward - conda ensures mkl_fft and numba run correctly and quickly on your machine.
 
-## pip install suite2p
+### 2) pip install suite2p
 
 Next install suite2p:
 ~~~~
@@ -50,7 +52,7 @@ The software has been heavily tested on Windows 10 and Ubuntu 18.04, and less we
 
 Here's an issue for **Mac** users with some more [info](https://github.com/MouseLand/suite2p/issues/119).
 
-# Use package from github
+### Use package from github
 
 You can run the "pip" installed package from any folder. You can run the github version (and its various branches) without "pip" installation, but you have to be in the repository folder to run suite2p. The github version will not mess with your "pip" installed version, it will just be a different folder on your computer. To be able to checkout different branches of suite2p you will need **git** installed. Once you have git installed, clone the repository using "git clone https://github.com/MouseLand/suite2p.git", and run "python -m suite2p". NOTE we have merged the changes from `sparse_mode` into the main branch, this is just an example.
 
