@@ -1,4 +1,4 @@
-Here is a summary of all the parameters that the pipeline takes, and its default value.
+Here is a summary of all the parameters that the pipeline takes, and its default value. See the [inputs](https://github.com/MouseLand/suite2p/wiki/Input-format-and-supported-file-types) page for file inputs and those settings.
 
 ### Main settings
 
@@ -10,12 +10,10 @@ These are the essential settings that are dataset-specific.
 
 - **functional_chan**: (*int, default: 1*) this channel is used to extract functional ROIs (1-based, so 1 means first channel, and 2 means second channel)
 
-- **diameter**: (*float, default: 12.0*) this is the main parameter for cell detection, 2-dimensional if Y and X are different (e.g. [6,12]). This is the expected cell size in pixels. In the GUI, to input two numbers, enter them separated by a comma (NO brackets).
-
 - **tau**: (*float, default: 1.0*) The timescale of the sensor (in seconds), used for deconvolution kernel. The kernel is fixed to have this decay and is not fit to the data. We recommend:
      - 0.7 for GCaMP6f
-     - 1.25 for GCaMP6m
-     - 2.0 for GCaMP6s
+     - 1.0 for GCaMP6m
+     - 1.25-1.5 for GCaMP6s
 
 - **fs**: (*float, default: 10.0*) Sampling rate (per plane). For instance, if you have a 10 plane recording acquired at 30Hz, then the sampling rate per plane is 3Hz, so set ops['fs'] = 3.
 
@@ -23,17 +21,15 @@ These are the essential settings that are dataset-specific.
 
 - **bidiphase**: (*int, default: 0*) bidirectional phase offset from line scanning (set by user). If set to any value besides 0, then this offset is used and applied to all frames in the recording.
 
-### Parallel settings
-
-- **num_workers**: (*int, default: 0*) How many CPU workers to use during registration. *0* means use all the cores on the computer,  *-1* disables parallelism, and *N* means use N cores.
-
-- **num_workers_roi**: (*int, default: -1*) How many planes to process in parallel (across CPU cores) during ROI detection. This will use significant memory, so only use if you have a decent amount of RAM available. The default of *-1* means only one plane will be processed (no parallelism), *0* means all planes will be processed in parallel, *N* means N planes will be processed in parallel.
-
 ### Output settings
 
-- **save_mat**: (*bool, default: False*) whether to save the results in matlab format in file "Fall.mat". NOTE the cells you click in the GUI will NOT change "Fall.mat".
+- **preclassify**: (*float, default: 0.3*) (**new**) apply classifier before signal extraction with probability threshold of "preclassify". If this is set to 0.0, then all detected ROIs are kept and signals are computed.
+
+- **save_mat**: (*bool, default: False*) whether to save the results in matlab format in file "Fall.mat". NOTE the cells you click in the GUI will NOT change "Fall.mat". But there is a **new** button in the GUI you can click to resave "Fall.mat" in the "File" window.
 
 - **combined**: (*bool, default: True*) combine results across planes in separate folder "combined" at end of processing. This folder will allow all planes to be loaded into the GUI simultaneously.
+
+- **aspect**: (*float, default: 1.0) (**new**) ratio of um/pixels in X to um/pixels in Y (ONLY for correct aspect ratio in GUI, not used for other processing)
 
 ### Registration
 
@@ -59,7 +55,7 @@ These are the essential settings that are dataset-specific.
 
 - **nonrigid**: (*bool, default: True*) whether or not to perform non-rigid registration, which splits the field of view into blocks and computes registration offsets in each block separately.
 
-- **block_size**: (*two ints, default: [128,128]*) size of blocks for non-rigid registration, in pixels.
+- **block_size**: (*two ints, default: [128,128]*) size of blocks for non-rigid registration, in pixels. HIGHLY recommend keeping this a power of 2 and/or 3 (e.g. 128, 256, 384, etc) for efficient fft
 
 - **snr_thresh**: (*float, default: 1.2*) how big the phase correlation peak has to be relative to the noise in the phase correlation map for the block shift to be accepted. In low SNR recordings like one-photon, I'd recommend a larger value like *1.5*, so that block shifts are only accepted if there is significant SNR in the phase correlation.
 
@@ -67,11 +63,15 @@ These are the essential settings that are dataset-specific.
 
 ### ROI detection
 
+- **roidetect**: (*bool, default: True*) whether or not to run ROI detect and extraction
+
+- **spatial_scale**: (*int, default: 0*), what the optimal scale of the recording is in pixels. if set to 0, then the algorithm determines it automatically (recommend this on the first try). If it seems off, set it yourself to the following values: 1 (=6 pixels), 2 (=12 pixels), 3 (=24 pixels), or 4 (=48 pixels).
+
 - **connected**: (*bool, default: True*) whether or not to require ROIs to be fully connected (set to *0* for dendrites/boutons)
 
-- **max_overlap**: (*float, default: 0.75*) we allow overlapping ROIs during cell detection. After detection, ROIs with more than ops['max_overlap'] fraction of their pixels overlapping with other cells will be discarded.
+- **threshold_scaling**: (*float, default: 5.0*) this controls the threshold at which to detect ROIs (how much the ROIs have to stand out from the noise to be detected). if you set this higher, then fewer ROIs will be detected, and if you set it lower, more ROIs will be detected.
 
-- **threshold_scaling**: (*float, default: 1.0*) this controls the threshold at which to detect ROIs (how much the ROIs have to stand out from the noise to be detected). if you set this higher, then fewer ROIs will be detected, and if you set it lower, more ROIs will be detected.
+- **max_overlap**: (*float, default: 0.75*) we allow overlapping ROIs during cell detection. After detection, ROIs with more than ops['max_overlap'] fraction of their pixels overlapping with other ROIs will be discarded. Therefore, to throw out NO ROIs, set this to 1.0.
 
 - **high_pass**: (*int, default: 100*) running mean subtraction across time with window of size 'high_pass'. Values of less than 10 are recommended for 1P data where there are often large full-field changes in brightness.
 
@@ -79,23 +79,15 @@ These are the essential settings that are dataset-specific.
 
 - **max_iterations**: (*int, default: 20*) how many iterations over which to extract cells - at most ops['max_iterations'], but usually stops before due to ops['threshold_scaling'] criterion.
 
-- **navg_frames_svd**: (*int, default: 5000*) maximum number of binned frames to use for the SVD.
-
-- **nsvd_for_roi**: (*int, default: 1000*) maximum number of SVD components to keep for ROI detection.
-
-- **ratio_neuropil**: (*float, default: 6.0) during ROI extraction, the neuropil is estimated using Fourier mode basis functions up to spatial scale of ops['ratio_neuropil'] * ops['diameter'].
+- **nbinned**: (*int, default: 5000*) maximum number of binned frames to use for ROI detection.
 
 ### Signal extraction
 
 - **allow_overlap**: (*bool, default: False*) whether or not to extract signals from pixels which belong to two ROIs. By default, any pixels which belong to two ROIs (overlapping pixels) are excluded from the computation of the ROI trace. 
 
-- **ratio_neuropil_to_cell**: (*float, default: 3*) neuropil for each ROI should have at least as many pixels as ops['ratio_neuropil'] x ROI radius (note neuropil will exclude pixels in other ROIs)
-
 - **min_neuropil_pixels**: (*int, default: 350*) minimum number of pixels used to compute neuropil for each cell
 
 - **inner_neuropil_radius**: (*int, default: 2*) number of pixels to keep between ROI and neuropil donut
-
-- **outer_neuropil_radius**: (*int, default: np.inf*) maximum neuropil radius - this is by default set to infinity, and in that case *ratio_neuropil_to_cell* and *min_neuropil_pixels* are used.
 
 ### Spike deconvolution
 
@@ -110,3 +102,7 @@ We neuropil-correct the trace Fout = F - ops['neucoeff'] * Fneu, and then baseli
 - **sig_baseline**: (*float, default: 10.0*) Gaussian filter width in seconds, used before maximin filtering or taking the minimum value of the trace, ops['baseline'] = 'maximin' or 'constant'.
 
 - **prctile_baseline**: (*float, optional, default: 8*) percentile of trace to use as baseline if ops['baseline'] = 'constant_percentile'.
+
+### Channel 2 settings
+
+- **chan2_thres**: threshold for calling an ROI "detected" on a second channel
