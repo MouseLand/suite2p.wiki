@@ -27,7 +27,7 @@ iscell = np.load('iscell.npy')
 
 ### MATLAB output
 
-If `'save_mat'=1`, then a MATLAB file is created `Fall.mat`. This will contain ops, F, Fneu, stat, spks and iscell. The "iscell" assignments are only saved ONCE when the pipeline is finished running. If you make changes in the GUI to the cell assignments, ONLY `iscell.npy` changes. To load a modified `iscell.npy` into MATLAB, I recommend using this package: [npy-matlab](https://github.com/kwikteam/npy-matlab).
+If `'save_mat'=1`, then a MATLAB file is created `Fall.mat`. This will contain ops, F, Fneu, stat, spks and iscell. The "iscell" assignments are only saved ONCE when the pipeline is finished running. If you make changes in the GUI to the cell assignments, ONLY `iscell.npy` changes. To load a modified `iscell.npy` into MATLAB, I recommend using this package: [npy-matlab](https://github.com/kwikteam/npy-matlab). Alternatively there is a *new* save button in the GUI (in the file menu) that allows you to save the iscell again to the `Fall.mat` file.
 
 ## multichannel recordings
 
