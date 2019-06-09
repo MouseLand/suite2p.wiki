@@ -51,6 +51,16 @@ These are the essential settings that are dataset-specific.
 
 - **reg_tif_chan2**: (*bool, default: False*) whether or not to write the registered binary of the non-functional channel to tiff files
 
+** 1P registration settings **
+
+- **1Preg**: (*bool, default: False) whether to perform high-pass spatial filtering and tapering (parameters set below), which help with 1P registration
+
+- **spatial_hp**: (*int, default: 50*) window in pixels for spatial high-pass filtering before registration
+
+- **pre_smooth**: (*float, default: 2*) if > 0, defines stddev of Gaussian smoothing, which is applied before spatial high-pass filtering
+
+- **spatial_taper**: (*float, default: 50*) how many pixels to ignore on edges - they are set to zero (important for vignetted windows, for FFT padding do not set BELOW 3*ops['smooth_sigma'])
+
 **Non-rigid registration**
 
 - **nonrigid**: (*bool, default: True*) whether or not to perform non-rigid registration, which splits the field of view into blocks and computes registration offsets in each block separately.
