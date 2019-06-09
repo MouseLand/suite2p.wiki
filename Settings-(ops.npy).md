@@ -53,7 +53,7 @@ These are the essential settings that are dataset-specific.
 
 **1P registration settings**
 
-- **1Preg**: (*bool, default: False) whether to perform high-pass spatial filtering and tapering (parameters set below), which help with 1P registration
+- **1Preg**: (*bool, default: False*) whether to perform high-pass spatial filtering and tapering (parameters set below), which help with 1P registration
 
 - **spatial_hp**: (*int, default: 50*) window in pixels for spatial high-pass filtering before registration
 
