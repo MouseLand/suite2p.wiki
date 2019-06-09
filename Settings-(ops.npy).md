@@ -51,7 +51,7 @@ These are the essential settings that are dataset-specific.
 
 - **reg_tif_chan2**: (*bool, default: False*) whether or not to write the registered binary of the non-functional channel to tiff files
 
-** 1P registration settings **
+**1P registration settings**
 
 - **1Preg**: (*bool, default: False) whether to perform high-pass spatial filtering and tapering (parameters set below), which help with 1P registration
 
