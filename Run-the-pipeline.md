@@ -44,7 +44,7 @@ You can change these options and save them as the default settings, so that next
 
 ### Jupyter notebook
 
-We have written a jupyter notebook from which you can run suite2p, it's located in the github [here](https://github.com/MouseLand/suite2p/blob/master/jupyter/run_pipeline_batch.ipynb).
+We have written a jupyter notebook from which you can run suite2p, it's located in the github [here](https://github.com/MouseLand/suite2p/blob/master/jupyter/run_pipeline_tiffs_or_batch.ipynb).
 
 It shows you how to create ops and db, which are python dict's.
 
