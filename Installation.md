@@ -1,5 +1,3 @@
-**How to install**
-
 ### 1) make an environment
 
 Install an [Anaconda](https://www.anaconda.com/download/) distribution of Python -- Choose **Python 3.x** and your operating system.You might need to use an anaconda prompt if you did not add anaconda to the path.
@@ -52,14 +50,14 @@ The software has been heavily tested on Windows 10 and Ubuntu 18.04, and less we
 
 Here's an issue for **Mac** users with some more [info](https://github.com/MouseLand/suite2p/issues/119).
 
-### Use package from github
+### developers/superusers: use package from github
 
-You can run the "pip" installed package from any folder. You can run the github version (and its various branches) without "pip" installation, but you have to be in the repository folder to run suite2p. The github version will not mess with your "pip" installed version, it will just be a different folder on your computer. To be able to checkout different branches of suite2p you will need **git** installed. Once you have git installed, clone the repository using "git clone https://github.com/MouseLand/suite2p.git", and run "python -m suite2p". NOTE we have merged the changes from `sparse_mode` into the main branch, this is just an example.
+You can run the "pip" installed package from any folder. You can run the github version (and its various branches) without "pip" installation, but you have to be in the repository folder to run suite2p. The github version will not mess with your "pip" installed version, it will just be a different folder on your computer. To be able to checkout different branches of suite2p you will need **git** installed. Once you have git installed, clone the repository using "git clone https://github.com/MouseLand/suite2p.git", and run "python -m suite2p". 
 
-If you want to use a different branch then say the following:
+If you want to use a different branch or create your own branch, then say the following:
 ```
 git fetch --all
-git checkout sparse_mode
+git checkout my_branch
 ``` 
 Here are more detailed instructions [here](https://www.atlassian.com/git/tutorials/using-branches/git-checkout) under **git checkout a remote branch**
 
