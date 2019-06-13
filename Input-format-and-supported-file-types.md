@@ -35,6 +35,10 @@ If you save a stack of tiffs using ImageJ, and it's larger than 4GB, then it won
 
 If you have old Scanimage tiffs (version <5) that are larger than 2GB, then most tiff readers will not work. @elhananby has recommended this [repository](https://github.com/dgreenberg/read_patterned_tifdata) for reading the data into matlab (see issue [here](https://github.com/MouseLand/suite2p/issues/149#issuecomment-473862374)). After reading it into matlab, you can re-save the tiff in a format that imageJ and suite2p can recognize (see matlab tiff writing [here](https://www.mathworks.com/help/matlab/ref/tiff.write.html)). 
 
+### Mesoscope tiffs
+
+We have a matlab script [here](https://github.com/MouseLand/suite2p/blob/master/helpers/mesoscope_json_from_scanimage.m) for extracting the parameters from scanimage tiffs collected from the Thorlabs mesoscope. The script creates an `ops.json` file that you can then load into the run GUI using the button "load ops file". This should populate the run GUI with the appropriate parameters. Behind the scenes there are `ops['lines']` loaded and `ops['dy'],ops['dx']` that specify which lines in the tiff correspond to each ROI and where in space each ROI is respectively. `ops['nplanes']` will only be greater than 0 if you collected in multi-plane mode. Once the pipeline starts running, this parameter will change to "nplanes * nrois" and each "plane" is now an ROI from a specific plane. Please open issues if you're using this and having trouble because it's not straightforward.
+
 ### Thorlabs raw files
 
 Christoph Schmidt-Hieber (@neurodroid) has written [haussmeister](https://github.com/neurodroid/haussmeister) which can load and convert ThorLabs *.raw files to suite2p binary files! suite2p will automatically use this if you have pip installed it (`pip install haussmeister`).
