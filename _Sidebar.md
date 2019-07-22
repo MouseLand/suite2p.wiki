@@ -3,7 +3,7 @@
 ### Basics
 
 - [Installation](https://github.com/MouseLand/suite2p/wiki/Installation)
-- [Input format and types](https://github.com/MouseLand/suite2p/wiki/Input-format-and-supported-file-types)
+- [Input format, file types, and frame exclusion](https://github.com/MouseLand/suite2p/wiki/Input-format-and-supported-file-types)
 - [Settings (ops.npy)](https://github.com/MouseLand/suite2p/wiki/Settings-(ops.npy))
 - [Run the pipeline](https://github.com/MouseLand/suite2p/wiki/Run-the-pipeline)
 - [Using the GUI](https://github.com/MouseLand/suite2p/wiki/Using-the-GUI)
