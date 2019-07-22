@@ -23,6 +23,19 @@ If you have data with multiple planes and/or multiple channels, suite2p expects 
 
 channels are ones-based (channel 1 and 2 NOT 0 and 1).
 
+### Recordings with photostim / other artifacts
+
+Photostim and other artifacts require you to exclude these frames during ROI detection. Otherwise there will be "ROIs" that are related to the stimulation, not actually cells. To exclude them, make an array of integers corresponding to the frame times of the photostimulation. Save this array into a numpy array called `bad_frames.npy`:
+
+~~~
+import numpy as np
+
+bad_frames = np.array([20,30,40])
+np.save('bad_frames.npy', bad_frames)
+~~~
+
+Put this file into the first folder in your ops['data_path'] (the first folder you choose in the GUI).
+
 ## Different file types
 
 ### Tiffs
