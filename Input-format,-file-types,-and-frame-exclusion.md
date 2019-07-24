@@ -42,7 +42,7 @@ Put this file into the first folder in your ops['data_path'] (the first folder y
 
 Most tiffs should work out of the box. suite2p relies on two external tiff readers: [scanimage-tiff-reader](http://scanimage.gitlab.io/ScanImageTiffReaderDocs/) and [sklearn.external.tifffile](http://scikit-image.org/docs/dev/api/skimage.external.tifffile.html). The default is the scanimage one, but it will use the other one if it errors.
 
-You can use single-page tiffs. These will work out of the box if they end in *.tif or *.tiff. If they have a different ending then use the flag `ops['all_files_are_tiffs'] = True` and the pipeline will assume any files in your folders are tiffs.
+You can use single-page tiffs. These will work out of the box if they end in *.tif or *.tiff. If they have a different ending then use the flag `ops['all_files_are_tiffs'] = True` and the pipeline will assume any files in your folders are tiffs. NOTE that these will be slower to load in and create the binary, so if you're planning on using the pipeline extensively you may want to change your acquisition output.
 
 If you save a stack of tiffs using ImageJ, and it's larger than 4GB, then it won't run through suite2p anymore. A work-around is to save as an OME-TIFF in FIJI: "File->save as->OME-TIFF->compression type uncompressed" in FIJI (thanks @kylemxm! see issue [here](https://github.com/MouseLand/suite2p/issues/135#issuecomment-467244278)).
 
