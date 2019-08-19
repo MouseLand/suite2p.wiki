@@ -1,14 +1,8 @@
-Our spike deconvolution in the pipeline is based on the OASIS algorithm (see OASIS [paper](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005423)). We run it with only a non-negativity constraint - no L0/L1 constraints (see this [paper](http://www.jneurosci.org/content/38/37/7976) for more details on why).
+Our spike deconvolution in the pipeline is based on the OASIS algorithm (see [OASIS paper](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005423)). We run it with only a non-negativity constraint - no L0/L1 constraints (see this [paper](http://www.jneurosci.org/content/38/37/7976) for more details on why).
 
 We first baseline the traces using the rolling max of the rolling min. Here is an example of how the pipeline processes the traces (and how to run your own data separately if you want):
 
 ```
-# force single threaded numpy (call before numpy/scipy/suite2p import)
-import os
-os.environ["MKL_NUM_THREADS"] = "1"
-os.environ["OMP_NUM_THREADS"] = "1"
-os.environ["OPENBLAS_NUM_THREADS"] = "1"
-
 # compute deconvolution
 from suite2p import dcnv
 import numpy as np
