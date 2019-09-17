@@ -1,5 +1,7 @@
 <img src="https://github.com/MouseLand/suite2p/blob/master/suite2p/logo/logo_unshaded.png" width="150" title="sweet two pea" alt="sweet two pea" align="right" vspace = "50">
 
+THIS IS GOING TO BECOME OUTDATED - please refer to new page: http://mouseland.github.io/suite2p
+
 Welcome to the suite2p wiki!
 
 suite2p is an imaging processing pipeline written in Python 3 which includes the following modules: 
